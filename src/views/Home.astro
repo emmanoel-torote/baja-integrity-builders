@@ -1,0 +1,152 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Seal from '../components/Seal.astro';
+import CTA from '../components/CTA.astro';
+import Reviews from '../components/Reviews.astro';
+import { routes, ui, type Lang } from '../i18n';
+import { projects } from '../data/projects';
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+const featured = projects.filter((p) => p.featured).slice(0, 4);
+const c = {
+  en: {
+    title: 'Baja Integrity Builders | Custom Home Builder in Todos Santos, Baja',
+    desc: 'Turnkey custom homes and remodels in Todos Santos, Pescadero and Cerritos, Baja California Sur. 15 years building on this coast.',
+    h1: 'Built for Baja.',
+    sub: 'Turnkey custom homes on the Pacific coast, built alongside the region’s finest architects.',
+    since: '15 years · Todos Santos, B.C.S.',
+    lead: 'We build homes that belong to the desert and the Pacific — from the first footing to the final finish.',
+    intro: 'Local stone, hand-finished plaster, parota and light. Every house is made to the architect’s intent and the owner’s life, with the builder on site, every week.',
+    story: 'Our story',
+    work: 'Selected work',
+    coastEy: 'Built for the coast',
+    coastH: 'Building here is different. We know this ground.',
+    approach: 'How we work',
+    sealH: 'Our seal goes on a house only when it’s right.',
+    sealP: 'Ismael Uribe has been building in Todos Santos for 15 years — on site every week, with a sober, hard-working crew, and signing each home with a small plaque.',
+    meet: 'Meet Ismael',
+    eqEy: 'Equipment rental',
+    eqH: 'The same machines that build our homes, available for your project.',
+    eqLink: 'See equipment',
+  },
+  es: {
+    title: 'Baja Integrity Builders | Constructora de casas en Todos Santos, Baja',
+    desc: 'Casas a la medida llave en mano y remodelaciones en Todos Santos, Pescadero y Cerritos, Baja California Sur. 15 años construyendo en esta costa.',
+    h1: 'Hecho para Baja.',
+    sub: 'Casas a la medida, llave en mano, en la costa del Pacífico, junto a los mejores arquitectos de la región.',
+    since: '15 años · Todos Santos, B.C.S.',
+    lead: 'Construimos casas que pertenecen al desierto y al Pacífico, desde la primera zapata hasta el último acabado.',
+    intro: 'Piedra local, aplanados a mano, parota y luz. Cada casa se hace fiel a la visión del arquitecto y a la vida de su dueño, con el constructor en obra cada semana.',
+    story: 'Nuestra historia',
+    work: 'Proyectos',
+    coastEy: 'Hecho para la costa',
+    coastH: 'Construir aquí es distinto. Conocemos este terreno.',
+    approach: 'Cómo trabajamos',
+    sealH: 'Nuestro sello va en una casa solo cuando está bien hecha.',
+    sealP: 'Ismael Uribe lleva 15 años construyendo en Todos Santos: en obra cada semana, con un equipo sobrio y trabajador, y firmando cada casa con una pequeña placa.',
+    meet: 'Conoce a Ismael',
+    eqEy: 'Renta de maquinaria',
+    eqH: 'Las mismas máquinas que construyen nuestras casas, disponibles para tu proyecto.',
+    eqLink: 'Ver maquinaria',
+  },
+}[lang];
+const coast = {
+  en: [['Salt, sun and wind', 'Materials and details chosen to age well on the Pacific.'], ['Water, solved', 'Cisterns and filtration designed in from day one.'], ['Local materials', 'Regional stone, plaster and hardwoods, worked by local hands.'], ['Our own equipment', 'Site work on our schedule, not someone else’s.']],
+  es: [['Sal, sol y viento', 'Materiales y detalles elegidos para envejecer bien frente al Pacífico.'], ['El agua, resuelta', 'Cisternas y filtración diseñadas desde el primer día.'], ['Materiales locales', 'Piedra, aplanados y maderas de la región, trabajados por manos locales.'], ['Maquinaria propia', 'El trabajo de terreno a nuestro ritmo, no al de alguien más.']],
+}[lang];
+const steps = {
+  en: ['Site & feasibility', 'The right architect', 'Budget & schedule', 'The build', 'Keys & care'],
+  es: ['Terreno y factibilidad', 'El arquitecto indicado', 'Presupuesto y calendario', 'La obra', 'Entrega y cuidado'],
+}[lang];
+---
+<Base lang={lang} title={c.title} description={c.desc} alt={routes.home[lang === 'en' ? 'es' : 'en']} current="home">
+  <section class="hero">
+    <Photo label={lang === 'en' ? 'Hero photo or drone video' : 'Foto principal o video de dron'} alt="" height="78vh" dark eager />
+    <div class="hero-copy wrap">
+      <p class="eyebrow" style="color:#fff">{t.zones}</p>
+      <h1 class="h1">{c.h1}</h1>
+      <p class="sub">{c.sub}</p>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="grid-12" style="align-items:end">
+      <div class="span-7">
+        <p class="eyebrow">{c.since}</p>
+        <p class="lead" style="margin:0">{c.lead}</p>
+        <p class="body" style="max-width:560px;margin:32px 0">{c.intro}</p>
+        <a class="link" href={routes.about[lang]}>{c.story}</a>
+      </div>
+      <div class="span-5"><Photo label={lang === 'en' ? 'Interior detail' : 'Detalle interior'} height="540px" /></div>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-bottom:140px">
+    <div class="head-row">
+      <h2 class="h2">{c.work}</h2>
+      <a class="link" href={routes.projects[lang]}>{t.allProjects}</a>
+    </div>
+    <div class="cols-2">
+      {featured.map((p, i) => <ProjectCard p={p} lang={lang} height={i < 2 ? '560px' : '420px'} big={i < 2} />)}
+    </div>
+  </section>
+
+  <section class="section sandbg">
+    <div class="wrap">
+      <div class="grid-12" style="margin-bottom:72px;align-items:end">
+        <div class="span-6"><p class="eyebrow">{c.coastEy}</p><h2 class="h2">{c.coastH}</h2></div>
+        <div class="span-6"><Photo label={lang === 'en' ? 'Landscape / site' : 'Paisaje / terreno'} height="400px" /></div>
+      </div>
+      <div class="cols-4">{coast.map(([h, p]) => <div class="rule"><h3>{h}</h3><p>{p}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="head-row">
+      <h2 class="h2">{c.approach}</h2>
+      <a class="link" href={routes.approach[lang]}>{t.nav.approach}</a>
+    </div>
+    <div class="cols-5">{steps.map((s, i) => <div><p class="num">0{i + 1}</p><p style="margin:0;font-size:19px;font-weight:400">{s}</p></div>)}</div>
+  </section>
+
+  <section class="dark split">
+    <Photo label={lang === 'en' ? 'Ismael on site' : 'Ismael en obra'} height="620px" dark />
+    <div class="split-copy">
+      <Seal size={112} />
+      <h2 class="h2" style="font-size:clamp(32px,3.4vw,48px)">{c.sealH}</h2>
+      <p class="body" style="max-width:520px;margin:0">{c.sealP}</p>
+      <a class="link" href={routes.about[lang]}>{c.meet}</a>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="grid-12" style="align-items:center">
+      <div class="span-5"><Photo label={lang === 'en' ? 'Equipment on site' : 'Maquinaria en obra'} height="400px" /></div>
+      <div class="span-7">
+        <p class="eyebrow">{c.eqEy}</p>
+        <h2 class="h2" style="font-size:clamp(30px,3.4vw,48px)">{c.eqH}</h2>
+        <div class="row" style="margin-top:36px"><a class="btn orange" href={routes.equipment[lang]}>{c.eqLink}</a></div>
+      </div>
+    </div>
+  </section>
+
+  <Reviews lang={lang} />
+
+  <CTA lang={lang} />
+</Base>
+
+<style>
+  .hero{position:relative;color:#fff}
+  .hero-copy{position:absolute;left:0;right:0;bottom:64px}
+  .hero .sub{margin:22px 0 0;font-size:20px;line-height:1.5;max-width:540px}
+  .split{display:flex;flex-wrap:wrap}
+  .split > :global(*){flex:1 1 480px;min-width:0}
+  .split-copy{padding:100px 72px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:26px}
+  @media (max-width:900px){
+    .hero :global(.ph){height:76vh !important;aspect-ratio:auto}
+    .hero-copy{bottom:36px}
+    .split-copy{padding:64px 20px}
+  }
+</style>
