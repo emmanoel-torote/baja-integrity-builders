@@ -17,7 +17,11 @@ const items: RouteKey[] = ['projects', 'approach', 'equipment', 'about'];
       {items.map((k) => (
         <a href={routes[k][lang]} aria-current={current === k ? 'page' : undefined}>{t.nav[k]}</a>
       ))}
-      <a class="lang" href={alt} hreflang={lang === 'en' ? 'es' : 'en'} aria-label={t.switchLabel}>{t.switchTo}</a>
+      <span class="langs" role="group" aria-label={lang === 'en' ? 'Language' : 'Idioma'}>
+        {lang === 'en' ? <span class="on" aria-current="true">EN</span> : <a href={alt} hreflang="en" lang="en" aria-label="English">EN</a>}
+        <span class="sep" aria-hidden="true">/</span>
+        {lang === 'es' ? <span class="on" aria-current="true">ES</span> : <a href={alt} hreflang="es" lang="es" aria-label="Español">ES</a>}
+      </span>
       <a class="btn" href={routes.contact[lang]}>{t.cta}</a>
     </nav>
 
@@ -26,7 +30,11 @@ const items: RouteKey[] = ['projects', 'approach', 'equipment', 'about'];
       <nav aria-label={t.menu}>
         {items.map((k) => <a href={routes[k][lang]}>{t.nav[k]}</a>)}
         <a href={routes.contact[lang]}>{t.nav.contact}</a>
-        <a href={alt} hreflang={lang === 'en' ? 'es' : 'en'}>{t.switchTo}</a>
+        <div class="m-langs"><span class="langs" role="group" aria-label={lang === 'en' ? 'Language' : 'Idioma'}>
+            {lang === 'en' ? <span class="on" aria-current="true">EN</span> : <a href={alt} hreflang="en" lang="en" aria-label="English">EN</a>}
+            <span class="sep" aria-hidden="true">/</span>
+            {lang === 'es' ? <span class="on" aria-current="true">ES</span> : <a href={alt} hreflang="es" lang="es" aria-label="Español">ES</a>}
+          </span></div>
       </nav>
     </details>
   </div>
@@ -40,7 +48,13 @@ const items: RouteKey[] = ['projects', 'approach', 'equipment', 'about'];
   .links{display:flex;gap:32px;align-items:center;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
   .links a:not(.btn){text-decoration:none;padding:6px 0;border-bottom:1px solid transparent}
   .links a:not(.btn):hover,.links a[aria-current="page"]{border-bottom-color:var(--orange)}
-  .links .lang{color:var(--muted)}
+  .langs{display:inline-flex;align-items:center;gap:8px;font-weight:600;letter-spacing:.12em}
+  .langs a{color:var(--muted);text-decoration:none;border-bottom:1px solid transparent}
+  .langs a:hover{color:var(--ink);border-bottom-color:var(--orange)}
+  .langs .on{color:var(--ink);border-bottom:2px solid var(--orange)}
+  .langs .sep{color:var(--line)}
+  .mobile nav .langs a{padding:0}
+  .m-langs{padding:14px 20px;border-top:1px solid var(--line);margin-top:6px;font-size:14px}
   .links .btn{padding:13px 20px}
   .mobile{display:none;position:relative}
   .mobile summary{list-style:none;cursor:pointer;font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;padding:12px 16px;border:1px solid var(--ink)}

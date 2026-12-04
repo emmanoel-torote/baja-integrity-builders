@@ -2,12 +2,12 @@ export type Lang = 'en' | 'es';
 
 /** Every page exists in both languages. The language switch uses this table. */
 export const routes = {
-  home:      { en: '/en/',           es: '/es/' },
-  projects:  { en: '/en/projects/',  es: '/es/proyectos/' },
-  approach:  { en: '/en/approach/',  es: '/es/proceso/' },
-  equipment: { en: '/en/equipment/', es: '/es/maquinaria/' },
-  about:     { en: '/en/about/',     es: '/es/nosotros/' },
-  contact:   { en: '/en/contact/',   es: '/es/contacto/' },
+  home:      { en: '/',           es: '/es/' },
+  projects:  { en: '/projects/',  es: '/es/proyectos/' },
+  approach:  { en: '/approach/',  es: '/es/proceso/' },
+  equipment: { en: '/equipment/', es: '/es/maquinaria/' },
+  about:     { en: '/about/',     es: '/es/nosotros/' },
+  contact:   { en: '/contact/',   es: '/es/contacto/' },
 } as const;
 
 export type RouteKey = keyof typeof routes;
