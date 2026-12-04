@@ -1,0 +1,20 @@
+---
+import Photo from './Photo.astro';
+import { projectUrl, type Lang } from '../i18n';
+import type { Project } from '../data/projects';
+interface Props { p: Project; lang: Lang; height?: string; big?: boolean }
+const { p, lang, height = '420px', big = false } = Astro.props;
+const line = p.zone ? `${p.zone} · ${p.details[lang]}` : p.details[lang];
+---
+<a class="card" href={projectUrl(lang, p.slug)}>
+  <Photo src={p.cover} alt={p.name} label={`${p.name} — ${lang === 'en' ? 'cover photo' : 'foto de portada'}`} height={height} />
+  <h3 class:list={{ big }}>{p.name}</h3>
+  <p>{line}</p>
+</a>
+<style>
+  .card{display:block;text-decoration:none;color:var(--ink)}
+  .card h3{margin:22px 0 6px;font-size:22px;font-weight:500}
+  .card h3.big{font-size:26px}
+  .card p{margin:0;font-size:15px;line-height:1.6;color:var(--muted)}
+  .card:hover h3{color:var(--accent)}
+</style>

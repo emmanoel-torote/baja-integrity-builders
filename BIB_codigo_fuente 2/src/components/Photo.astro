@@ -1,0 +1,21 @@
+---
+import Mark from './Mark.astro';
+/**
+ * An image, or a labelled placeholder when src is null.
+ * Swap a placeholder by passing src="/images/...".
+ */
+interface Props { src?: string | null; alt?: string; label?: string; height?: string; dark?: boolean; eager?: boolean }
+const { src = null, alt = '', label = 'Photo', height = '480px', dark = false, eager = false } = Astro.props;
+---
+{src
+  ? <img class="photo" src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} style={`height:${height}`} />
+  : <div class:list={['ph', { dark }]} style={`height:${height}`} aria-hidden="true" data-slot={label}><Mark size={64} /></div>}
+
+<style>
+  .photo{width:100%;object-fit:cover}
+  .ph{width:100%;background:var(--sand-2);display:flex;align-items:center;justify-content:center;color:var(--ink);opacity:1}
+  .ph :global(svg){opacity:.12}
+  .ph.dark{background:#2A3542;color:#F6F3EE}
+  .ph.dark :global(svg){opacity:.10}
+  @media (max-width:900px){.photo,.ph{height:auto !important;aspect-ratio:4/3}}
+</style>

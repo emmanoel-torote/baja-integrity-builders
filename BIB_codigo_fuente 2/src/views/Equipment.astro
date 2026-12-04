@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import { routes, waLink, type Lang } from '../i18n';
+const { lang } = Astro.props as { lang: Lang };
+/** The fleet. Add a photo path when there is one, e.g. '/images/equipment/d6.jpg'. */
+const machines = [
+  { name: 'D6 Bulldozer', nameEs: 'Tractor de orugas D6', qty: 1, use: 'Land clearing, grading and access roads.', useEs: 'Desmonte, nivelación y caminos de acceso.', photo: null },
+  { name: '420D Backhoe', nameEs: 'Retroexcavadora 420D', qty: 2, use: 'Trenching, utilities, backfill and loading.', useEs: 'Zanjas, instalaciones, relleno y carga.', photo: null },
+  { name: '320 Excavator', nameEs: 'Excavadora 320', qty: 1, use: 'Excavation, foundations, cisterns and rock.', useEs: 'Excavación, cimentaciones, cisternas y roca.', photo: null },
+  { name: 'Dump truck · 14 m³', nameEs: 'Camión de volteo · 14 m³', qty: 2, use: 'Hauling material, fill and debris.', useEs: 'Acarreo de material, relleno y escombro.', photo: null },
+  { name: 'Lowboy trailer', nameEs: 'Cama baja', qty: 1, use: 'Moving heavy equipment to your site.', useEs: 'Traslado de maquinaria pesada a tu obra.', photo: null },
+  { name: 'Farm tractor', nameEs: 'Tractor agrícola', qty: 1, use: 'Land preparation, clearing brush and farm work.', useEs: 'Preparación de terreno, chapeo y trabajo agrícola.', photo: null },
+];
+const c = {
+  en: {
+    title: 'Heavy Equipment Rental in Todos Santos | Baja Integrity Builders',
+    desc: 'Construction equipment rental in Todos Santos, Pescadero and Cerritos, B.C.S. Quote on WhatsApp.',
+    ey: 'Equipment rental', h: 'The machines that build our homes, ready for your site.',
+    p: 'Well-maintained equipment for excavation and site work across Todos Santos, Pescadero and Cerritos. Rent by the day or by the week.',
+    quote: 'Quote on WhatsApp', msg: (n: string) => `Hi, I’d like a quote to rent: ${n}. Location and dates: `,
+    how: 'How renting works', steps: [['Tell us what you need', 'The machine, the job and your location.'], ['Get a quote', 'Price by the day or by the week.'], ['We deliver', 'On site, on the agreed date.']],
+  },
+  es: {
+    title: 'Renta de maquinaria en Todos Santos | Baja Integrity Builders',
+    desc: 'Renta de maquinaria para construcción en Todos Santos, Pescadero y Cerritos, B.C.S. Cotiza por WhatsApp.',
+    ey: 'Renta de maquinaria', h: 'Las máquinas que construyen nuestras casas, listas para tu obra.',
+    p: 'Equipo en buen estado para excavación y trabajo de terreno en Todos Santos, Pescadero y Cerritos. Renta por día o por semana.',
+    quote: 'Cotizar por WhatsApp', msg: (n: string) => `Hola, quiero cotizar la renta de: ${n}. Ubicación y fechas: `,
+    how: 'Cómo funciona la renta', steps: [['Dinos qué necesitas', 'La máquina, el trabajo y la ubicación.'], ['Recibe tu cotización', 'Precio por día o por semana.'], ['La llevamos', 'A tu obra, en la fecha acordada.']],
+  },
+}[lang];
+---
+<Base lang={lang} title={c.title} description={c.desc} alt={routes.equipment[lang === 'en' ? 'es' : 'en']} current="equipment">
+  <section class="dark">
+    <div class="wrap" style="padding-block:110px 100px">
+      <p class="eyebrow">{c.ey}</p>
+      <h1 class="h1" style="max-width:960px">{c.h}</h1>
+      <p class="body" style="margin-top:24px;max-width:600px;font-size:19px">{c.p}</p>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="cols-3">
+      {machines.map((m) => {
+        const name = lang === 'en' ? m.name : m.nameEs;
+        return (
+          <article class="machine">
+            <Photo src={m.photo} alt={name} label={lang === 'en' ? 'Photo' : 'Foto'} height="300px" />
+            <h2>{name}{m.qty > 1 && <span class="qty"> ×{m.qty}</span>}</h2>
+            <p class="body" style="margin:0 0 22px">{lang === 'en' ? m.use : m.useEs}</p>
+            <a class="btn orange" href={waLink(c.msg(name))}>{c.quote}</a>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+
+  <section class="section sandbg">
+    <div class="wrap">
+      <h2 class="h2" style="margin-bottom:56px">{c.how}</h2>
+      <div class="cols-3">{c.steps.map(([h, p], i) => <div class="rule"><p class="num">0{i + 1}</p><h3>{h}</h3><p>{p}</p></div>)}</div>
+    </div>
+  </section>
+</Base>
+<style>
+  .machine h2{font-size:24px;font-weight:500;margin:22px 0 8px}
+  .qty{font-family:var(--cond);font-weight:600;color:var(--orange-text)}
+  .machine{border-top:3px solid var(--orange);padding-top:0}
+</style>
