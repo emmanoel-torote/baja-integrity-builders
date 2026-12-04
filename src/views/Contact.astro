@@ -1,0 +1,97 @@
+---
+import Base from '../layouts/Base.astro';
+import { routes, contact, ui, waLink, type Lang } from '../i18n';
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+const c = {
+  en: {
+    title: 'Contact | Baja Integrity Builders, Todos Santos',
+    desc: 'Talk to Baja Integrity Builders about building your home in Todos Santos, Pescadero or Cerritos.',
+    ey: 'Contact', h: 'Tell us about your project.',
+    p: 'A few details help us come back with useful answers. The form opens WhatsApp with your message ready to send.',
+    name: 'Your name', lot: 'Do you have a lot?', lotOpts: ['Yes', 'Not yet', 'In negotiation'],
+    zone: 'Where?', zoneOpts: ['Todos Santos', 'Pescadero', 'Cerritos', 'Other / not sure'],
+    arch: 'Do you have an architect?', archOpts: ['Yes', 'Not yet'],
+    when: 'When would you like to start?', whenOpts: ['As soon as possible', 'In 6–12 months', 'Just exploring'],
+    msg: 'Anything else?', send: 'Send on WhatsApp', direct: 'Or reach us directly',
+    intro: 'Hi Ismael, I found your website.',
+    labels: { name: 'Name', lot: 'Lot', zone: 'Zone', arch: 'Architect', when: 'Start', msg: 'Notes' },
+  },
+  es: {
+    title: 'Contacto | Baja Integrity Builders, Todos Santos',
+    desc: 'Habla con Baja Integrity Builders sobre construir tu casa en Todos Santos, Pescadero o Cerritos.',
+    ey: 'Contacto', h: 'Cuéntanos de tu proyecto.',
+    p: 'Unos cuantos datos nos ayudan a responderte con algo útil. El formulario abre WhatsApp con tu mensaje listo para enviar.',
+    name: 'Tu nombre', lot: '¿Ya tienes terreno?', lotOpts: ['Sí', 'Todavía no', 'En negociación'],
+    zone: '¿Dónde?', zoneOpts: ['Todos Santos', 'Pescadero', 'Cerritos', 'Otra / no sé'],
+    arch: '¿Tienes arquitecto?', archOpts: ['Sí', 'Todavía no'],
+    when: '¿Cuándo quieres empezar?', whenOpts: ['Lo antes posible', 'En 6–12 meses', 'Solo explorando'],
+    msg: '¿Algo más?', send: 'Enviar por WhatsApp', direct: 'O escríbenos directo',
+    intro: 'Hola Ismael, vi su sitio web.',
+    labels: { name: 'Nombre', lot: 'Terreno', zone: 'Zona', arch: 'Arquitecto', when: 'Inicio', msg: 'Notas' },
+  },
+}[lang];
+const selects = [
+  { id: 'lot', label: c.lot, opts: c.lotOpts },
+  { id: 'zone', label: c.zone, opts: c.zoneOpts },
+  { id: 'arch', label: c.arch, opts: c.archOpts },
+  { id: 'when', label: c.when, opts: c.whenOpts },
+];
+---
+<Base lang={lang} title={c.title} description={c.desc} alt={routes.contact[lang === 'en' ? 'es' : 'en']} current="contact">
+  <section class="section wrap">
+    <div class="grid-12">
+      <div class="span-5">
+        <p class="eyebrow">{c.ey}</p>
+        <h1 class="h1" style="font-size:clamp(44px,5.4vw,80px)">{c.h}</h1>
+        <p class="body" style="margin:28px 0 48px">{c.p}</p>
+        <p class="eyebrow" style="color:var(--muted)">{c.direct}</p>
+        <p class="direct">
+          <a href={waLink(t.waHello)}>{contact.phone}</a><br />
+          <a href={`mailto:${contact.email}`}>{contact.email}</a><br />
+          <span>{t.location}</span>
+        </p>
+      </div>
+      <form class="span-7 form" id="contact-form" data-wa={contact.whatsapp} data-intro={c.intro} data-labels={JSON.stringify(c.labels)}>
+        <label>{c.name}<input name="name" autocomplete="name" required /></label>
+        <div class="two">
+          {selects.map((s) => (
+            <label>{s.label}
+              <select name={s.id}>{s.opts.map((o) => <option>{o}</option>)}</select>
+            </label>
+          ))}
+        </div>
+        <label>{c.msg}<textarea name="msg" rows="5"></textarea></label>
+        <button class="btn" type="submit">{c.send}</button>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = new FormData(form);
+    const L = JSON.parse(form.dataset.labels || '{}');
+    const lines = [form.dataset.intro || ''];
+    for (const k of ['name', 'lot', 'zone', 'arch', 'when', 'msg']) {
+      const v = String(d.get(k) || '').trim();
+      if (v) lines.push(`${L[k]}: ${v}`);
+    }
+    window.open(`https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
+  });
+</script>
+
+<style>
+  .direct{font-size:17px;line-height:1.9;margin:0}
+  .direct a{text-decoration:none}.direct a:hover{color:var(--accent)}
+  .direct span{color:var(--muted)}
+  .form{display:flex;flex-direction:column;gap:26px;background:#fff;padding:48px;border:1px solid var(--line)}
+  .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+  label{display:flex;flex-direction:column;gap:10px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--muted)}
+  input,select,textarea{font:inherit;font-size:17px;letter-spacing:0;text-transform:none;font-weight:400;color:var(--ink);background:var(--ground);border:1px solid var(--line);padding:14px 14px;border-radius:0}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--ink);outline-offset:-1px}
+  .form .btn{align-self:flex-start}
+  @media (max-width:900px){.form{padding:24px}.two{grid-template-columns:1fr}}
+</style>

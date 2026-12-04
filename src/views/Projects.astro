@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import CTA from '../components/CTA.astro';
+import { routes, type Lang } from '../i18n';
+import { projects } from '../data/projects';
+const { lang } = Astro.props as { lang: Lang };
+const c = {
+  en: { title: 'Projects | Baja Integrity Builders', desc: 'Custom homes built by Baja Integrity Builders in Todos Santos, Pescadero and Cerritos.', ey: 'Our work', h: 'Homes on the Pacific coast of Baja.', p: 'Each one built with its architect, for its site and its owners.' },
+  es: { title: 'Proyectos | Baja Integrity Builders', desc: 'Casas a la medida construidas por Baja Integrity Builders en Todos Santos, Pescadero y Cerritos.', ey: 'Nuestro trabajo', h: 'Casas en la costa del Pacífico de Baja.', p: 'Cada una construida con su arquitecto, para su terreno y sus dueños.' },
+}[lang];
+---
+<Base lang={lang} title={c.title} description={c.desc} alt={routes.projects[lang === 'en' ? 'es' : 'en']} current="projects">
+  <section class="wrap" style="padding-block:110px 70px">
+    <p class="eyebrow">{c.ey}</p>
+    <h1 class="h1" style="max-width:900px">{c.h}</h1>
+    <p class="body" style="margin-top:24px;max-width:560px">{c.p}</p>
+  </section>
+  <section class="wrap" style="padding-bottom:140px">
+    <div class="cols-2">{projects.map((p) => <ProjectCard p={p} lang={lang} height="520px" big />)}</div>
+  </section>
+  <CTA lang={lang} />
+</Base>
