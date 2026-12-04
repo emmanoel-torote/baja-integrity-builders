@@ -13,11 +13,8 @@
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#1E2731">
-<script>
-  var l = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
-  location.replace(l.toLowerCase().indexOf('es') === 0 ? '/es/' : '/en/');
-</script>
-<noscript><meta http-equiv="refresh" content="0; url=/en/"></noscript>
+<meta http-equiv="refresh" content="0; url=/en/">
+<script>location.replace('/en/');</script>
 <style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;gap:24px;background:#F6F3EE;color:#1E2731;font:500 15px system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase}a{color:inherit}</style>
 </head>
 <body>
