@@ -16,7 +16,7 @@ export type Project = {
   gallery: string[];
   press?: { name: string; url: string } | null; // e.g. a magazine feature
   credits?: { name: string; url: string }[];      // photography credits
-  remodel?: boolean;                               // scope shows "Remodel" instead of "Turnkey build"
+  remodel?: boolean;                               // scope shows "Remodel" instead of "Custom build"
   before?: { before: string; after: string } | null; // before/after pair
   testimonial?: { en: string; es: string; author: { en: string; es: string }; source?: string } | null;
 };

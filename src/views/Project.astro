@@ -8,8 +8,8 @@ import { projects, type Project } from '../data/projects';
 const { lang, p } = Astro.props as { lang: Lang; p: Project };
 const other = lang === 'en' ? 'es' : 'en';
 const L = {
-  en: { zone: 'Location', arch: 'Architect', year: 'Completed', scope: 'Scope', turnkey: 'Turnkey build', remodel: 'Remodel', beforeT: 'Before', afterT: 'After', ba: 'Before and after', review: 'Google review', back: 'All projects', more: 'More projects', story: '[Two or three short paragraphs about this home: the site, the architecture, a construction detail worth telling.]', tbd: '[TBD]' },
-  es: { zone: 'Ubicación', arch: 'Arquitecto', year: 'Terminada', scope: 'Alcance', turnkey: 'Construcción llave en mano', remodel: 'Remodelación', beforeT: 'Antes', afterT: 'Después', ba: 'Antes y después', review: 'Reseña en Google, traducida del inglés', back: 'Todos los proyectos', more: 'Más proyectos', story: '[Dos o tres párrafos breves sobre esta casa: el terreno, la arquitectura, un detalle constructivo que valga la pena contar.]', tbd: '[Pendiente]' },
+  en: { zone: 'Location', arch: 'Architect', year: 'Completed', scope: 'Scope', turnkey: 'Custom build', remodel: 'Remodel', beforeT: 'Before', afterT: 'After', ba: 'Before and after', review: 'Google review', back: 'All projects', more: 'More projects', story: '[Two or three short paragraphs about this home: the site, the architecture, a construction detail worth telling.]', tbd: '[TBD]' },
+  es: { zone: 'Ubicación', arch: 'Arquitecto', year: 'Terminada', scope: 'Alcance', turnkey: 'Construcción a la medida', remodel: 'Remodelación', beforeT: 'Antes', afterT: 'Después', ba: 'Antes y después', review: 'Reseña en Google, traducida del inglés', back: 'Todos los proyectos', more: 'Más proyectos', story: '[Dos o tres párrafos breves sobre esta casa: el terreno, la arquitectura, un detalle constructivo que valga la pena contar.]', tbd: '[Pendiente]' },
 }[lang];
 const story = p.story[lang] ? p.story[lang]!.split(/\n\s*\n/) : [];
 const gallery = p.gallery.map((src) => ({ src }));
