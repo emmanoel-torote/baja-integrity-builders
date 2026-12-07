@@ -15,7 +15,13 @@ export type Project = {
   cover: string | null;
   gallery: string[];
   press?: { name: string; url: string } | null; // e.g. a magazine feature
+  credits?: { name: string; url: string }[];      // photography credits
 };
+
+const MARK_TOROTE = [
+  { name: 'Mark Baer', url: 'https://www.instagram.com/markbaerphoto/' },
+  { name: 'Torote Agency', url: 'https://www.instagram.com/toroteagency/' },
+];
 
 export const projects: Project[] = [
   {
@@ -33,6 +39,7 @@ export const projects: Project[] = [
       '/images/projects/costa-eterea/costa-eterea-rooftop-bar.jpg',
       '/images/projects/costa-eterea/costa-eterea-rooftop-lounge.jpg',
     ],
+    credits: MARK_TOROTE,
   },
   {
     slug: 'casa-la-joya',
@@ -51,6 +58,7 @@ export const projects: Project[] = [
       '/images/projects/casa-la-joya/casa-la-joya-primary-bedroom.jpg',
       '/images/projects/casa-la-joya/casa-la-joya-bathroom.jpg',
     ],
+    credits: MARK_TOROTE,
   },
   {
     slug: 'casa-burson',
@@ -135,6 +143,7 @@ export const projects: Project[] = [
       '/images/projects/casa-mila/casa-mila-bedroom-terrace-view.jpg',
       '/images/projects/casa-mila/casa-mila-arched-window-built-in-sofa.jpg',
     ],
+    credits: MARK_TOROTE,
   },
   {
     slug: 'casa-todos',
@@ -155,6 +164,42 @@ export const projects: Project[] = [
       '/images/projects/casa-todos/casa-todos-primary-suite-green-tile-bath.jpg',
       '/images/projects/casa-todos/casa-todos-bedroom-otomi-headboard.jpg',
     ],
+    credits: [{ name: 'Cris Nolasco', url: 'https://www.instagram.com/nolasco_studios/' }],
     press: { name: 'Architectural Digest', url: 'https://www.architecturaldigest.com/gallery/oasis-in-todos-santos-mexico-where-bold-colors-and-a-playful-spirit-rule-the-day' },
+  },
+  {
+    slug: 'casa-de-arcos',
+    name: 'Casa de Arcos',
+    zone: null, architect: null, year: null, featured: false,
+    details: { en: 'Arched arcades, covered terraces, sunset ocean views', es: 'Arcadas, terrazas techadas, vista al mar al atardecer' },
+    story: { en: null, es: null },
+    cover: '/images/projects/casa-de-arcos/casa-de-arcos-exterior-arcade.jpg',
+    gallery: [
+      '/images/projects/casa-de-arcos/casa-de-arcos-sunset-arches-ocean-view.jpg',
+      '/images/projects/casa-de-arcos/casa-de-arcos-arched-porch.jpg',
+      '/images/projects/casa-de-arcos/casa-de-arcos-hillside-cardon.jpg',
+      '/images/projects/casa-de-arcos/casa-de-arcos-night-exterior.jpg',
+    ],
+  },
+  {
+    slug: 'casa-koa',
+    name: 'Casa Koa',
+    zone: null, architect: null, year: null, featured: false,
+    details: { en: 'Carrizo pergolas, plunge pool, outdoor kitchen, rooftop terrace', es: 'Pérgolas de carrizo, alberca con jacuzzi, cocina exterior, terraza en azotea' },
+    story: { en: null, es: null },
+    cover: '/images/projects/casa-koa/casa-koa-exterior-front-hammocks.jpg',
+    gallery: [
+      '/images/projects/casa-koa/casa-koa-pool-pergola-palms.jpg',
+      '/images/projects/casa-koa/casa-koa-outdoor-kitchen-pergola.jpg',
+      '/images/projects/casa-koa/casa-koa-pool-cactus-stairs.jpg',
+      '/images/projects/casa-koa/casa-koa-entry-palms.jpg',
+      '/images/projects/casa-koa/casa-koa-rooftop-pergola-shadows.jpg',
+      '/images/projects/casa-koa/casa-koa-kitchen-dining.jpg',
+      '/images/projects/casa-koa/casa-koa-kitchen-island.jpg',
+      '/images/projects/casa-koa/casa-koa-bedroom-garden-doors.jpg',
+      '/images/projects/casa-koa/casa-koa-corner-window-shower.jpg',
+      '/images/projects/casa-koa/casa-koa-aerial-pool-house.jpg',
+    ],
+    credits: MARK_TOROTE,
   },
 ];
