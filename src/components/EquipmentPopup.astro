@@ -1,0 +1,72 @@
+---
+/** Small floating card on the home page promoting equipment rental. Closes for 3 days once dismissed. */
+import { routes, waLink, type Lang } from '../i18n';
+const { lang } = Astro.props as { lang: Lang };
+const c = {
+  en: { ey: 'Equipment rental', h: 'Need heavy machinery?', p: 'Dozer, backhoes, excavator and dump trucks, available in Todos Santos, Pescadero and Cerritos.', see: 'See equipment', wa: 'WhatsApp', msg: 'Hi Ismael, I’d like a quote for equipment rental.', close: 'Close' },
+  es: { ey: 'Renta de maquinaria', h: '¿Necesitas maquinaria pesada?', p: 'Tractor D6, retroexcavadoras, excavadora y camiones de volteo, disponibles en Todos Santos, Pescadero y Cerritos.', see: 'Ver maquinaria', wa: 'WhatsApp', msg: 'Hola Ismael, me gustaría cotizar renta de maquinaria.', close: 'Cerrar' },
+}[lang];
+---
+<aside class="eqpop" id="eqpop" aria-label={c.ey} hidden>
+  <button class="x" type="button" aria-label={c.close}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="thumb" aria-hidden="true"><img src="/images/equipment/excavator-illustration.svg" alt="" loading="lazy" /></div>
+  <div class="txt">
+    <p class="ey">{c.ey}</p>
+    <p class="h">{c.h}</p>
+    <p class="p">{c.p}</p>
+    <div class="acts">
+      <a class="see" href={routes.equipment[lang]}>{c.see} <span aria-hidden="true">→</span></a>
+      <a class="wa" href={waLink(c.msg)} target="_blank" rel="noopener">{c.wa}</a>
+    </div>
+  </div>
+</aside>
+<script>
+  const pop = document.getElementById('eqpop');
+  const KEY = 'bib-eqpop-closed';
+  let closedAt = 0;
+  try { closedAt = Number(localStorage.getItem(KEY) || 0); } catch {}
+  if (pop && Date.now() - closedAt > 3 * 864e5) {
+    let shown = false, done = false;
+    const show = () => {
+      if (shown || done) return; shown = true;
+      pop.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => pop.classList.add('in')));
+    };
+    const hide = (remember: boolean) => {
+      done = true; pop.classList.remove('in'); setTimeout(() => (pop.hidden = true), 500);
+      if (remember) try { localStorage.setItem(KEY, String(Date.now())); } catch {}
+    };
+    setTimeout(show, 6000);
+    addEventListener('scroll', () => { if (scrollY > innerHeight * 0.6) show(); }, { passive: true });
+    pop.querySelector('.x')!.addEventListener('click', () => hide(true));
+    pop.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => { try { localStorage.setItem(KEY, String(Date.now())); } catch {} }));
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && shown && !done) hide(true); });
+    // Step aside while the page's own equipment section is on screen.
+    const sec = document.getElementById('equipment');
+    if (sec) new IntersectionObserver(([en]) => { if (shown && !done) pop.classList.toggle('in', !en.isIntersecting); }, { threshold: 0.25 }).observe(sec);
+  }
+</script>
+<style>
+  .eqpop{position:fixed;left:24px;bottom:24px;z-index:50;width:380px;max-width:calc(100vw - 32px);display:flex;gap:16px;align-items:stretch;background:var(--ink);color:#F6F3EE;padding:14px 18px 16px 14px;box-shadow:0 18px 48px rgba(20,27,35,.28);border-top:3px solid var(--orange);opacity:0;transform:translateY(24px);transition:opacity .45s ease,transform .6s cubic-bezier(.22,.61,.36,1);pointer-events:none}
+  .eqpop[hidden]{display:none}
+  .eqpop.in{opacity:1;transform:none;pointer-events:auto}
+  .thumb{flex:0 0 92px;overflow:hidden;background:#ECE6DC}
+  .thumb img{width:100%;height:100%;object-fit:cover;object-position:30% 70%;display:block}
+  .txt{flex:1;min-width:0;padding-right:18px}
+  .ey{margin:2px 0 4px;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--orange)}
+  .h{margin:0 0 6px;font-size:18px;font-weight:500;line-height:1.2}
+  .p{margin:0 0 12px;font-size:13.5px;line-height:1.45;color:rgba(246,243,238,.78)}
+  .acts{display:flex;gap:18px;align-items:center}
+  .acts a{white-space:nowrap;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;text-decoration:none;color:#fff}
+  .see{border-bottom:2px solid var(--orange);padding-bottom:3px}
+  .see span{display:inline-block;transition:transform .3s}
+  .see:hover span{transform:translateX(4px)}
+  .wa{color:rgba(246,243,238,.75) !important}
+  .wa:hover{color:#fff !important}
+  .x{position:absolute;top:8px;right:8px;width:28px;height:28px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0;border-radius:50%;transition:background .2s}
+  .x svg{width:14px;height:14px;stroke:rgba(246,243,238,.7);stroke-width:1.6;fill:none}
+  .x:hover{background:rgba(255,255,255,.1)}
+  .x:hover svg{stroke:#fff}
+  .eqpop a:focus-visible,.x:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+  @media (max-width:600px){.eqpop{left:12px;right:12px;bottom:12px;width:auto;max-width:none}.thumb{flex-basis:72px}.p{display:none}}
+  @media (prefers-reduced-motion:reduce){.eqpop{transition:opacity .2s;transform:none}}
+</style>

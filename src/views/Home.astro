@@ -5,6 +5,7 @@ import ProjectCard from '../components/ProjectCard.astro';
 import Seal from '../components/Seal.astro';
 import CTA from '../components/CTA.astro';
 import Reviews from '../components/Reviews.astro';
+import EquipmentPopup from '../components/EquipmentPopup.astro';
 import { routes, ui, projectUrl, type Lang } from '../i18n';
 import { projects } from '../data/projects';
 const { lang } = Astro.props as { lang: Lang };
@@ -199,7 +200,7 @@ const steps = {
     </div>
   </section>
 
-  <section class="section wrap">
+  <section class="section wrap" id="equipment">
     <div class="grid-12" style="align-items:center">
       <div class="span-5"><Photo src="/images/equipment/excavator-illustration.svg" alt={lang === 'en' ? 'Illustration of an excavator in the Baja desert' : 'Ilustración de una excavadora en el desierto de Baja'} height="400px" /></div>
       <div class="span-7">
@@ -211,6 +212,7 @@ const steps = {
   </section>
 
   <CTA lang={lang} />
+  <EquipmentPopup lang={lang} />
 </Base>
 
 <style>
