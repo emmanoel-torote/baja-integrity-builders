@@ -86,11 +86,19 @@ export const projects: Project[] = [
     cover: null, gallery: [],
   },
   {
-    slug: 'casa-nathan',
-    name: 'Casa Nathan',
+    slug: 'casita-nathan',
+    name: 'Casita Nathan',
     zone: null, architect: null, year: null, featured: false,
-    details: { en: 'Carrizo ceilings, parota doors', es: 'Plafones de carrizo, puertas de parota' },
+    details: { en: 'Carrizo pergolas, parota door, desert garden entry', es: 'Pérgolas de carrizo, puerta de parota, acceso con jardín desértico' },
     story: { en: null, es: null },
-    cover: null, gallery: [],
+    cover: '/images/projects/casita-nathan/casita-nathan-exterior-pergolas.jpg',
+    gallery: [
+      '/images/projects/casita-nathan/casita-nathan-entry-cactus-garden.jpg',
+      '/images/projects/casita-nathan/casita-nathan-rooftop-sunset.jpg',
+      '/images/projects/casita-nathan/casita-nathan-rooftop-lounge-carrizo.jpg',
+      '/images/projects/casita-nathan/casita-nathan-dining-parota-door.jpg',
+      '/images/projects/casita-nathan/casita-nathan-kitchen.jpg',
+      '/images/projects/casita-nathan/casita-nathan-entry-bench.jpg',
+    ],
   },
 ];
