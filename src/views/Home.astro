@@ -9,7 +9,14 @@ import { routes, ui, type Lang } from '../i18n';
 import { projects } from '../data/projects';
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
-const featured = projects.filter((p) => p.featured).slice(0, 4);
+const featuredOrder = ['costa-eterea', 'casa-todos', 'casa-mila', 'casa-la-joya'];
+const featured = featuredOrder.map((slug) => projects.find((p) => p.slug === slug)).filter((p) => p !== undefined);
+const heroSlides = [
+  { name: 'Costa Etérea', src: '/images/projects/costa-eterea/costa-eterea-stone-facade-pool.jpg', alt: { en: 'Costa Etérea: stone wall, concrete volumes and pool', es: 'Costa Etérea: muro de piedra, volúmenes de concreto y alberca' } },
+  { name: 'Casa Todos', src: '/images/projects/casa-todos/casa-todos-exterior-arches-palapa.jpg', alt: { en: 'Casa Todos: arched façade, palapa roof and spiral stair', es: 'Casa Todos: fachada de arcos, palapa y escalera de caracol' } },
+  { name: 'Casa La Joya', src: '/images/projects/casa-la-joya/casa-la-joya-exterior-pool.jpg', alt: { en: 'Casa La Joya: pool and carrizo pergolas', es: 'Casa La Joya: alberca y pérgolas de carrizo' } },
+  { name: 'Casa Mila', src: '/images/projects/casa-mila/casa-mila-exterior-pool-garden.jpg', alt: { en: 'Casa Mila in La Poza, Todos Santos, among desert gardens', es: 'Casa Mila en La Poza, Todos Santos, entre jardines desérticos' } },
+];
 const c = {
   en: {
     title: 'Baja Integrity Builders | Custom Home Builder in Todos Santos, Baja',
@@ -63,7 +70,14 @@ const steps = {
 ---
 <Base lang={lang} title={c.title} description={c.desc} alt={routes.home[lang === 'en' ? 'es' : 'en']} current="home">
   <section class="hero">
-    <Photo src="/images/projects/costa-eterea/costa-eterea-stone-facade-pool.jpg" alt={lang === 'en' ? 'Costa Etérea: stone wall, concrete volumes and pool' : 'Costa Etérea: muro de piedra, volúmenes de concreto y alberca'} label="hero" height="78vh" dark eager />
+    <div class="slides">
+      {heroSlides.map((sl, i) => (
+        <figure class="slide" style={`animation-delay:${i === 0 ? -1 : i * 6 - 1}s`}>
+          <img src={sl.src} alt={sl.alt[lang]} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} />
+          <figcaption>{sl.name}</figcaption>
+        </figure>
+      ))}
+    </div>
     <div class="hero-copy wrap">
       <p class="eyebrow" style="color:#fff">{t.zones}</p>
       <h1 class="h1">{c.h1}</h1>
@@ -79,7 +93,7 @@ const steps = {
         <p class="body" style="max-width:560px;margin:32px 0">{c.intro}</p>
         <a class="link" href={routes.about[lang]}>{c.story}</a>
       </div>
-      <div class="span-5"><Photo src="/images/projects/costa-eterea/costa-eterea-sunken-living-room.jpg" alt={lang === 'en' ? 'Sunken living room at Costa Etérea' : 'Sala hundida en Costa Etérea'} height="540px" /></div>
+      <div class="span-5"><Photo src="/images/projects/casa-la-joya/casa-la-joya-living-room.jpg" alt={lang === 'en' ? 'Living room at Casa La Joya' : 'Sala de Casa La Joya'} height="540px" /></div>
     </div>
   </section>
 
@@ -99,7 +113,7 @@ const steps = {
     <div class="wrap">
       <div class="grid-12" style="margin-bottom:72px;align-items:end">
         <div class="span-6"><p class="eyebrow">{c.coastEy}</p><h2 class="h2">{c.coastH}</h2></div>
-        <div class="span-6"><Photo src="/images/projects/costa-eterea/costa-eterea-pool-terrace.jpg" alt={lang === 'en' ? 'Pool terrace with local stone at Costa Etérea' : 'Terraza con alberca y piedra local en Costa Etérea'} height="400px" /></div>
+        <div class="span-6"><Photo src="/images/projects/casa-koa/casa-koa-rooftop-pergola-shadows.jpg" alt={lang === 'en' ? 'Carrizo pergola casting shade on the rooftop terrace at Casa Koa' : 'Pérgola de carrizo dando sombra en la terraza de Casa Koa'} height="400px" /></div>
       </div>
       <div class="cols-4">{coast.map(([h, p]) => <div class="rule"><h3>{h}</h3><p>{p}</p></div>)}</div>
     </div>
@@ -138,7 +152,13 @@ const steps = {
 </Base>
 
 <style>
-  .hero{position:relative;color:#fff}
+  .hero{position:relative;color:#fff;height:78vh;min-height:560px;overflow:hidden;background:#1E2731}
+  .slides{position:absolute;inset:0}
+  .slide{position:absolute;inset:0;margin:0;opacity:0;animation:heroFade 24s linear infinite}
+  .slide img{width:100%;height:100%;object-fit:cover;display:block}
+  .slide figcaption{position:absolute;right:48px;bottom:64px;z-index:2;font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:rgba(255,255,255,.9)}
+  @keyframes heroFade{0%{opacity:0}4%{opacity:1}25%{opacity:1}29%{opacity:0}100%{opacity:0}}
+  @media (prefers-reduced-motion:reduce){.slide{animation:none}.slide:first-child{opacity:1}}
   .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,24,28,.25) 0%,rgba(20,24,28,0) 30%,rgba(20,24,28,0) 45%,rgba(20,24,28,.62) 100%);pointer-events:none}
   .hero-copy{position:absolute;left:0;right:0;bottom:64px;z-index:1}
   .hero .sub{margin:22px 0 0;font-size:20px;line-height:1.5;max-width:540px}
@@ -146,7 +166,8 @@ const steps = {
   .split > :global(*){flex:1 1 480px;min-width:0}
   .split-copy{padding:100px 72px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:26px}
   @media (max-width:900px){
-    .hero :global(.ph),.hero :global(.photo){height:76vh !important;aspect-ratio:auto}
+    .hero{height:76vh;min-height:520px}
+    .slide figcaption{right:20px;bottom:auto;top:20px}
     .hero-copy{bottom:36px}
     .split-copy{padding:64px 20px}
   }

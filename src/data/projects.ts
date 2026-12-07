@@ -63,7 +63,7 @@ export const projects: Project[] = [
   {
     slug: 'casa-burson',
     name: 'Casa Burson',
-    zone: null, architect: null, year: null, featured: true,
+    zone: null, architect: null, year: null, featured: false,
     details: { en: 'Stone stair wall, arched openings', es: 'Muro de piedra en escalera, vanos en arco' },
     story: { en: null, es: null },
     cover: '/images/projects/casa-burson/casa-burson-exterior-cactus.jpg',
@@ -81,7 +81,7 @@ export const projects: Project[] = [
   {
     slug: 'casa-salomon',
     name: 'Casa Salomón',
-    zone: null, architect: null, year: null, featured: true,
+    zone: null, architect: null, year: null, featured: false,
     details: { en: 'Stepped terraces, rooftop plunge pool', es: 'Terrazas escalonadas, jacuzzi en azotea' },
     story: { en: null, es: null },
     cover: '/images/projects/casa-salomon/casa-salomon-aerial-dusk.jpg',
@@ -129,7 +129,7 @@ export const projects: Project[] = [
   {
     slug: 'casa-mila',
     name: 'Casa Mila',
-    zone: 'La Poza, Todos Santos', architect: null, year: null, featured: false,
+    zone: 'La Poza, Todos Santos', architect: null, year: null, featured: true,
     details: { en: 'Arched steel windows, checkerboard courtyard, rooftop ocean view', es: 'Ventanas de herrería en arco, patio de mosaico ajedrezado, terraza con vista al mar' },
     story: { en: null, es: null },
     cover: '/images/projects/casa-mila/casa-mila-exterior-pool-garden.jpg',
@@ -148,7 +148,7 @@ export const projects: Project[] = [
   {
     slug: 'casa-todos',
     name: 'Casa Todos',
-    zone: 'Todos Santos', architect: null, year: null, featured: false,
+    zone: 'Todos Santos', architect: null, year: null, featured: true,
     details: { en: 'Hand-tiled pool wall, palapa roofs, sunken living room', es: 'Muro de azulejo artesanal en la alberca, palapas, sala hundida' },
     story: { en: null, es: null },
     cover: '/images/projects/casa-todos/casa-todos-exterior-arches-palapa.jpg',
@@ -180,5 +180,26 @@ export const projects: Project[] = [
       '/images/projects/casa-de-arcos/casa-de-arcos-hillside-cardon.jpg',
       '/images/projects/casa-de-arcos/casa-de-arcos-night-exterior.jpg',
     ],
+  },
+  {
+    slug: 'casa-koa',
+    name: 'Casa Koa',
+    zone: null, architect: null, year: null, featured: false,
+    details: { en: 'Carrizo pergolas, plunge pool, outdoor kitchen, rooftop terrace', es: 'Pérgolas de carrizo, alberca con jacuzzi, cocina exterior, terraza en azotea' },
+    story: { en: null, es: null },
+    cover: '/images/projects/casa-koa/casa-koa-exterior-front-hammocks.jpg',
+    gallery: [
+      '/images/projects/casa-koa/casa-koa-pool-pergola-palms.jpg',
+      '/images/projects/casa-koa/casa-koa-outdoor-kitchen-pergola.jpg',
+      '/images/projects/casa-koa/casa-koa-pool-cactus-stairs.jpg',
+      '/images/projects/casa-koa/casa-koa-entry-palms.jpg',
+      '/images/projects/casa-koa/casa-koa-rooftop-pergola-shadows.jpg',
+      '/images/projects/casa-koa/casa-koa-kitchen-dining.jpg',
+      '/images/projects/casa-koa/casa-koa-kitchen-island.jpg',
+      '/images/projects/casa-koa/casa-koa-bedroom-garden-doors.jpg',
+      '/images/projects/casa-koa/casa-koa-corner-window-shower.jpg',
+      '/images/projects/casa-koa/casa-koa-aerial-pool-house.jpg',
+    ],
+    credits: MARK_TOROTE,
   },
 ];
