@@ -48,7 +48,7 @@ const c = {
   },
 }[lang];
 ---
-<Base lang={lang} title={c.title} description={c.desc} alt={routes.about[lang === 'en' ? 'es' : 'en']} current="about">
+<Base lang={lang} title={c.title} description={c.desc} image="/og/about.jpg" alt={routes.about[lang === 'en' ? 'es' : 'en']} current="about">
   <section class="section wrap">
     <div class="grid-12" style="align-items:start">
       <div class="span-5"><Photo label={lang === 'en' ? 'Portrait of Ismael' : 'Retrato de Ismael'} height="720px" /></div>

@@ -10,9 +10,12 @@ interface Props {
   description: string;
   alt: string;           // same page in the other language
   current?: RouteKey;
-  image?: string;
+  image?: string;        // 1200×630 share image, e.g. '/og/home.jpg'
+  imageAlt?: string;
+  schema?: object[];     // extra JSON-LD nodes for this page
+  noindex?: boolean;
 }
-const { lang, title, description, alt, current, image = '/apple-touch-icon.png' } = Astro.props;
+const { lang, title, description, alt, current, image = '/og/home.jpg', imageAlt, schema: extra = [], noindex = false } = Astro.props;
 /** While the site is a preview (placeholders, landing page still at /), keep it out of Google. Set to false at launch. */
 const PREVIEW = false;
 const site = Astro.site ?? new URL('https://bajaintegritybuilders.com');
@@ -20,15 +23,38 @@ const here = new URL(Astro.url.pathname, site).href;
 const other = new URL(alt, site).href;
 const enUrl = lang === 'en' ? here : other;
 const esUrl = lang === 'es' ? here : other;
+const ogImage = new URL(image, site).href;
+const orgId = new URL('/#business', site).href;
 const schema = {
   '@context': 'https://schema.org',
-  '@type': 'GeneralContractor',
-  name: 'Baja Integrity Builders',
-  url: new URL('/', site).href,
-  telephone: '+' + contact.whatsapp,
-  email: contact.email,
-  address: { '@type': 'PostalAddress', addressLocality: 'Todos Santos', addressRegion: 'Baja California Sur', addressCountry: 'MX' },
-  areaServed: ['Todos Santos', 'El Pescadero', 'Cerritos'],
+  '@graph': [
+    {
+      '@type': 'GeneralContractor',
+      '@id': orgId,
+      name: 'Baja Integrity Builders',
+      url: new URL('/', site).href,
+      logo: new URL('/apple-touch-icon.png', site).href,
+      image: new URL('/og/home.jpg', site).href,
+      description: lang === 'en'
+        ? 'Custom homes built from the ground up and high-end remodels in Todos Santos, El Pescadero and Cerritos, finished down to the carpentry. Heavy equipment rental.'
+        : 'Casas a la medida desde cero y remodelaciones de primer nivel en Todos Santos, El Pescadero y Cerritos, terminadas hasta la carpintería. Renta de maquinaria pesada.',
+      founder: { '@type': 'Person', name: 'Ismael Uribe' },
+      telephone: '+' + contact.whatsapp,
+      email: contact.email,
+      address: { '@type': 'PostalAddress', addressLocality: 'Todos Santos', addressRegion: 'Baja California Sur', addressCountry: 'MX' },
+      areaServed: ['Todos Santos', 'El Pescadero', 'Cerritos'].map((name) => ({ '@type': 'Place', name: name + ', Baja California Sur' })),
+      knowsLanguage: ['en', 'es'],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': new URL('/#website', site).href,
+      url: new URL('/', site).href,
+      name: 'Baja Integrity Builders',
+      inLanguage: ['en', 'es'],
+      publisher: { '@id': orgId },
+    },
+    ...extra,
+  ],
 };
 ---
 <!doctype html>
@@ -38,16 +64,27 @@ const schema = {
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={description} />
-  {PREVIEW && <meta name="robots" content="noindex, nofollow" />}
+  {(PREVIEW || noindex) && <meta name="robots" content="noindex, nofollow" />}
   <link rel="canonical" href={here} />
   <link rel="alternate" hreflang="en" href={enUrl} />
   <link rel="alternate" hreflang="es" href={esUrl} />
   <link rel="alternate" hreflang="x-default" href={enUrl} />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Baja Integrity Builders" />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={here} />
-  <meta property="og:image" content={new URL(image, site).href} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={imageAlt ?? title} />
   <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'es_MX'} />
+  <meta property="og:locale:alternate" content={lang === 'en' ? 'es_MX' : 'en_US'} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
   <meta name="theme-color" content="#1E2731" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />

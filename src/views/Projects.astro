@@ -10,7 +10,7 @@ const c = {
   es: { title: 'Proyectos | Baja Integrity Builders', desc: 'Casas a la medida y remodelaciones de Baja Integrity Builders en Todos Santos, Pescadero y Cerritos.', ey: 'Nuestro trabajo', h: 'Casas en la costa del Pacífico de Baja.', p: 'Cada una construida con su arquitecto, para su terreno y sus dueños.' },
 }[lang];
 ---
-<Base lang={lang} title={c.title} description={c.desc} alt={routes.projects[lang === 'en' ? 'es' : 'en']} current="projects">
+<Base lang={lang} title={c.title} description={c.desc} image="/og/projects.jpg" alt={routes.projects[lang === 'en' ? 'es' : 'en']} current="projects">
   <section class="wrap" style="padding-block:110px 70px">
     <p class="eyebrow">{c.ey}</p>
     <h1 class="h1" style="max-width:900px">{c.h}</h1>

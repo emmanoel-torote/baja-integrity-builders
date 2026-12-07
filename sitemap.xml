@@ -1,37 +1,207 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://bajaintegritybuilders.com/</loc></url>
-  <url><loc>https://bajaintegritybuilders.com/about/</loc></url>
-  <url><loc>https://bajaintegritybuilders.com/approach/</loc></url>
-  <url><loc>https://bajaintegritybuilders.com/contact/</loc></url>
-  <url><loc>https://bajaintegritybuilders.com/equipment/</loc></url>
-  <url><loc>https://bajaintegritybuilders.com/es/</loc></url>
-  <url><loc>https://bajaintegritybuilders.com/es/contacto/</loc></url>
-  <url><loc>https://bajaintegritybuilders.com/es/maquinaria/</loc></url>
-  <url><loc>https://bajaintegritybuilders.com/es/nosotros/</loc></url>
-  <url><loc>https://bajaintegritybuilders.com/es/proceso/</loc></url>
-  <url><loc>https://bajaintegritybuilders.com/es/proyectos/</loc></url>
-  <url><loc>https://bajaintegritybuilders.com/es/proyectos/casa-baker/</loc></url>
-  <url><loc>https://bajaintegritybuilders.com/es/proyectos/casa-burson/</loc></url>
-  <url><loc>https://bajaintegritybuilders.com/es/proyectos/casa-de-arcos/</loc></url>
-  <url><loc>https://bajaintegritybuilders.com/es/proyectos/casa-isabelle/</loc></url>
-  <url><loc>https://bajaintegritybuilders.com/es/proyectos/casa-koa/</loc></url>
-  <url><loc>https://bajaintegritybuilders.com/es/proyectos/casa-la-joya/</loc></url>
-  <url><loc>https://bajaintegritybuilders.com/es/proyectos/casa-mila/</loc></url>
-  <url><loc>https://bajaintegritybuilders.com/es/proyectos/casa-salomon/</loc></url>
-  <url><loc>https://bajaintegritybuilders.com/es/proyectos/casa-todos/</loc></url>
-  <url><loc>https://bajaintegritybuilders.com/es/proyectos/casita-nathan/</loc></url>
-  <url><loc>https://bajaintegritybuilders.com/es/proyectos/costa-eterea/</loc></url>
-  <url><loc>https://bajaintegritybuilders.com/projects/</loc></url>
-  <url><loc>https://bajaintegritybuilders.com/projects/casa-baker/</loc></url>
-  <url><loc>https://bajaintegritybuilders.com/projects/casa-burson/</loc></url>
-  <url><loc>https://bajaintegritybuilders.com/projects/casa-de-arcos/</loc></url>
-  <url><loc>https://bajaintegritybuilders.com/projects/casa-isabelle/</loc></url>
-  <url><loc>https://bajaintegritybuilders.com/projects/casa-koa/</loc></url>
-  <url><loc>https://bajaintegritybuilders.com/projects/casa-la-joya/</loc></url>
-  <url><loc>https://bajaintegritybuilders.com/projects/casa-mila/</loc></url>
-  <url><loc>https://bajaintegritybuilders.com/projects/casa-salomon/</loc></url>
-  <url><loc>https://bajaintegritybuilders.com/projects/casa-todos/</loc></url>
-  <url><loc>https://bajaintegritybuilders.com/projects/casita-nathan/</loc></url>
-  <url><loc>https://bajaintegritybuilders.com/projects/costa-eterea/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://bajaintegritybuilders.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bajaintegritybuilders.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bajaintegritybuilders.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bajaintegritybuilders.com/"/>
+  </url>
+  <url>
+    <loc>https://bajaintegritybuilders.com/about/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bajaintegritybuilders.com/about/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bajaintegritybuilders.com/es/nosotros/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bajaintegritybuilders.com/about/"/>
+  </url>
+  <url>
+    <loc>https://bajaintegritybuilders.com/approach/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bajaintegritybuilders.com/approach/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bajaintegritybuilders.com/es/proceso/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bajaintegritybuilders.com/approach/"/>
+  </url>
+  <url>
+    <loc>https://bajaintegritybuilders.com/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bajaintegritybuilders.com/contact/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bajaintegritybuilders.com/es/contacto/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bajaintegritybuilders.com/contact/"/>
+  </url>
+  <url>
+    <loc>https://bajaintegritybuilders.com/equipment/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bajaintegritybuilders.com/equipment/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bajaintegritybuilders.com/es/maquinaria/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bajaintegritybuilders.com/equipment/"/>
+  </url>
+  <url>
+    <loc>https://bajaintegritybuilders.com/es/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bajaintegritybuilders.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bajaintegritybuilders.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bajaintegritybuilders.com/"/>
+  </url>
+  <url>
+    <loc>https://bajaintegritybuilders.com/es/contacto/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bajaintegritybuilders.com/contact/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bajaintegritybuilders.com/es/contacto/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bajaintegritybuilders.com/contact/"/>
+  </url>
+  <url>
+    <loc>https://bajaintegritybuilders.com/es/maquinaria/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bajaintegritybuilders.com/equipment/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bajaintegritybuilders.com/es/maquinaria/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bajaintegritybuilders.com/equipment/"/>
+  </url>
+  <url>
+    <loc>https://bajaintegritybuilders.com/es/nosotros/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bajaintegritybuilders.com/about/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bajaintegritybuilders.com/es/nosotros/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bajaintegritybuilders.com/about/"/>
+  </url>
+  <url>
+    <loc>https://bajaintegritybuilders.com/es/proceso/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bajaintegritybuilders.com/approach/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bajaintegritybuilders.com/es/proceso/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bajaintegritybuilders.com/approach/"/>
+  </url>
+  <url>
+    <loc>https://bajaintegritybuilders.com/es/proyectos/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bajaintegritybuilders.com/projects/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bajaintegritybuilders.com/es/proyectos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bajaintegritybuilders.com/projects/"/>
+  </url>
+  <url>
+    <loc>https://bajaintegritybuilders.com/es/proyectos/casa-baker/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bajaintegritybuilders.com/projects/casa-baker/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bajaintegritybuilders.com/es/proyectos/casa-baker/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bajaintegritybuilders.com/projects/casa-baker/"/>
+  </url>
+  <url>
+    <loc>https://bajaintegritybuilders.com/es/proyectos/casa-burson/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bajaintegritybuilders.com/projects/casa-burson/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bajaintegritybuilders.com/es/proyectos/casa-burson/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bajaintegritybuilders.com/projects/casa-burson/"/>
+  </url>
+  <url>
+    <loc>https://bajaintegritybuilders.com/es/proyectos/casa-de-arcos/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bajaintegritybuilders.com/projects/casa-de-arcos/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bajaintegritybuilders.com/es/proyectos/casa-de-arcos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bajaintegritybuilders.com/projects/casa-de-arcos/"/>
+  </url>
+  <url>
+    <loc>https://bajaintegritybuilders.com/es/proyectos/casa-isabelle/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bajaintegritybuilders.com/projects/casa-isabelle/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bajaintegritybuilders.com/es/proyectos/casa-isabelle/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bajaintegritybuilders.com/projects/casa-isabelle/"/>
+  </url>
+  <url>
+    <loc>https://bajaintegritybuilders.com/es/proyectos/casa-koa/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bajaintegritybuilders.com/projects/casa-koa/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bajaintegritybuilders.com/es/proyectos/casa-koa/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bajaintegritybuilders.com/projects/casa-koa/"/>
+  </url>
+  <url>
+    <loc>https://bajaintegritybuilders.com/es/proyectos/casa-la-joya/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bajaintegritybuilders.com/projects/casa-la-joya/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bajaintegritybuilders.com/es/proyectos/casa-la-joya/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bajaintegritybuilders.com/projects/casa-la-joya/"/>
+  </url>
+  <url>
+    <loc>https://bajaintegritybuilders.com/es/proyectos/casa-mila/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bajaintegritybuilders.com/projects/casa-mila/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bajaintegritybuilders.com/es/proyectos/casa-mila/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bajaintegritybuilders.com/projects/casa-mila/"/>
+  </url>
+  <url>
+    <loc>https://bajaintegritybuilders.com/es/proyectos/casa-salomon/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bajaintegritybuilders.com/projects/casa-salomon/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bajaintegritybuilders.com/es/proyectos/casa-salomon/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bajaintegritybuilders.com/projects/casa-salomon/"/>
+  </url>
+  <url>
+    <loc>https://bajaintegritybuilders.com/es/proyectos/casa-todos/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bajaintegritybuilders.com/projects/casa-todos/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bajaintegritybuilders.com/es/proyectos/casa-todos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bajaintegritybuilders.com/projects/casa-todos/"/>
+  </url>
+  <url>
+    <loc>https://bajaintegritybuilders.com/es/proyectos/casita-nathan/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bajaintegritybuilders.com/projects/casita-nathan/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bajaintegritybuilders.com/es/proyectos/casita-nathan/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bajaintegritybuilders.com/projects/casita-nathan/"/>
+  </url>
+  <url>
+    <loc>https://bajaintegritybuilders.com/es/proyectos/costa-eterea/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bajaintegritybuilders.com/projects/costa-eterea/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bajaintegritybuilders.com/es/proyectos/costa-eterea/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bajaintegritybuilders.com/projects/costa-eterea/"/>
+  </url>
+  <url>
+    <loc>https://bajaintegritybuilders.com/projects/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bajaintegritybuilders.com/projects/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bajaintegritybuilders.com/es/proyectos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bajaintegritybuilders.com/projects/"/>
+  </url>
+  <url>
+    <loc>https://bajaintegritybuilders.com/projects/casa-baker/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bajaintegritybuilders.com/projects/casa-baker/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bajaintegritybuilders.com/es/proyectos/casa-baker/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bajaintegritybuilders.com/projects/casa-baker/"/>
+  </url>
+  <url>
+    <loc>https://bajaintegritybuilders.com/projects/casa-burson/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bajaintegritybuilders.com/projects/casa-burson/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bajaintegritybuilders.com/es/proyectos/casa-burson/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bajaintegritybuilders.com/projects/casa-burson/"/>
+  </url>
+  <url>
+    <loc>https://bajaintegritybuilders.com/projects/casa-de-arcos/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bajaintegritybuilders.com/projects/casa-de-arcos/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bajaintegritybuilders.com/es/proyectos/casa-de-arcos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bajaintegritybuilders.com/projects/casa-de-arcos/"/>
+  </url>
+  <url>
+    <loc>https://bajaintegritybuilders.com/projects/casa-isabelle/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bajaintegritybuilders.com/projects/casa-isabelle/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bajaintegritybuilders.com/es/proyectos/casa-isabelle/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bajaintegritybuilders.com/projects/casa-isabelle/"/>
+  </url>
+  <url>
+    <loc>https://bajaintegritybuilders.com/projects/casa-koa/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bajaintegritybuilders.com/projects/casa-koa/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bajaintegritybuilders.com/es/proyectos/casa-koa/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bajaintegritybuilders.com/projects/casa-koa/"/>
+  </url>
+  <url>
+    <loc>https://bajaintegritybuilders.com/projects/casa-la-joya/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bajaintegritybuilders.com/projects/casa-la-joya/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bajaintegritybuilders.com/es/proyectos/casa-la-joya/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bajaintegritybuilders.com/projects/casa-la-joya/"/>
+  </url>
+  <url>
+    <loc>https://bajaintegritybuilders.com/projects/casa-mila/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bajaintegritybuilders.com/projects/casa-mila/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bajaintegritybuilders.com/es/proyectos/casa-mila/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bajaintegritybuilders.com/projects/casa-mila/"/>
+  </url>
+  <url>
+    <loc>https://bajaintegritybuilders.com/projects/casa-salomon/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bajaintegritybuilders.com/projects/casa-salomon/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bajaintegritybuilders.com/es/proyectos/casa-salomon/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bajaintegritybuilders.com/projects/casa-salomon/"/>
+  </url>
+  <url>
+    <loc>https://bajaintegritybuilders.com/projects/casa-todos/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bajaintegritybuilders.com/projects/casa-todos/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bajaintegritybuilders.com/es/proyectos/casa-todos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bajaintegritybuilders.com/projects/casa-todos/"/>
+  </url>
+  <url>
+    <loc>https://bajaintegritybuilders.com/projects/casita-nathan/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bajaintegritybuilders.com/projects/casita-nathan/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bajaintegritybuilders.com/es/proyectos/casita-nathan/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bajaintegritybuilders.com/projects/casita-nathan/"/>
+  </url>
+  <url>
+    <loc>https://bajaintegritybuilders.com/projects/costa-eterea/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bajaintegritybuilders.com/projects/costa-eterea/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bajaintegritybuilders.com/es/proyectos/costa-eterea/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bajaintegritybuilders.com/projects/costa-eterea/"/>
+  </url>
 </urlset>

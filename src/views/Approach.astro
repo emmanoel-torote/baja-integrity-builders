@@ -6,8 +6,8 @@ import { routes, type Lang } from '../i18n';
 const { lang } = Astro.props as { lang: Lang };
 const c = {
   en: {
-    title: 'Our Approach | Custom Homes & Remodels in Baja | Baja Integrity Builders',
-    desc: 'How Baja Integrity Builders builds custom homes from the ground up and remodels existing ones in Todos Santos, Pescadero and Cerritos, finished down to the carpentry.',
+    title: 'Our Approach | Custom Homes & Remodels | Baja Integrity Builders',
+    desc: 'How Baja Integrity Builders builds custom homes and remodels in Todos Santos, Pescadero and Cerritos, finished down to the carpentry.',
     ey: 'Approach', h: 'One team, from the first walk-through to the last finish.',
     p: 'Most of our clients build from abroad. Our process is designed so you always know where your home stands — and never have to chase anyone for an answer.',
     coastEy: 'Built for the coast', coastH: 'What building in Baja asks of a builder.',
@@ -21,8 +21,8 @@ const c = {
     coast: [['Salt, sun and wind', 'Materials, finishes and details chosen to age well on the Pacific.'], ['Water, solved', 'Cisterns and filtration designed in from day one.'], ['Local materials', 'Regional stone, plaster and hardwoods, worked by local hands.'], ['Our own equipment', 'Excavation and site work on our schedule.']],
   },
   es: {
-    title: 'Proceso | Casas a la medida y remodelaciones en Baja | Baja Integrity Builders',
-    desc: 'Cómo Baja Integrity Builders construye casas a la medida desde cero y remodela casas existentes en Todos Santos, Pescadero y Cerritos, terminadas hasta la carpintería.',
+    title: 'Proceso | Construcción y remodelación | Baja Integrity Builders',
+    desc: 'Cómo Baja Integrity Builders construye casas a la medida y remodelaciones en Todos Santos, Pescadero y Cerritos, terminadas hasta la carpintería.',
     ey: 'Proceso', h: 'Un solo equipo, de la primera visita al último acabado.',
     p: 'Muchos de nuestros clientes construyen desde fuera de México. Nuestro proceso está pensado para que siempre sepas en qué va tu casa, sin tener que perseguir a nadie por una respuesta.',
     coastEy: 'Hecho para la costa', coastH: 'Lo que construir en Baja le exige a un constructor.',
@@ -37,7 +37,7 @@ const c = {
   },
 }[lang];
 ---
-<Base lang={lang} title={c.title} description={c.desc} alt={routes.approach[lang === 'en' ? 'es' : 'en']} current="approach">
+<Base lang={lang} title={c.title} description={c.desc} image="/og/approach.jpg" alt={routes.approach[lang === 'en' ? 'es' : 'en']} current="approach">
   <section class="wrap" style="padding-block:110px 90px">
     <p class="eyebrow">{c.ey}</p>
     <h1 class="h1" style="max-width:900px">{c.h}</h1>

@@ -19,8 +19,8 @@ const heroSlides = [
 ];
 const c = {
   en: {
-    title: 'Baja Integrity Builders | Custom Home Builder in Todos Santos, Baja',
-    desc: 'Custom homes built from the ground up and high-end remodels in Todos Santos, Pescadero and Cerritos, Baja California Sur. Finished down to the carpentry. 15 years on this coast.',
+    title: 'Baja Integrity Builders | Custom Homes in Todos Santos, Baja',
+    desc: 'Custom homes from the ground up and high-end remodels in Todos Santos, Pescadero and Cerritos, finished down to the carpentry. 15 years on this coast.',
     h1: 'Built for Baja.',
     sub: 'Custom homes from the ground up and remodels done right, finished down to the carpentry.',
     since: '15 years · Todos Santos, B.C.S.',
@@ -39,8 +39,8 @@ const c = {
     eqLink: 'See equipment',
   },
   es: {
-    title: 'Baja Integrity Builders | Constructora de casas en Todos Santos, Baja',
-    desc: 'Casas a la medida desde cero y remodelaciones de primer nivel en Todos Santos, Pescadero y Cerritos, Baja California Sur. Terminadas hasta la carpintería. 15 años en esta costa.',
+    title: 'Baja Integrity Builders | Constructora en Todos Santos, Baja',
+    desc: 'Casas a la medida desde cero y remodelaciones de primer nivel en Todos Santos, Pescadero y Cerritos, terminadas hasta la carpintería. 15 años en esta costa.',
     h1: 'Hecho para Baja.',
     sub: 'Casas a la medida desde cero y remodelaciones bien hechas, terminadas hasta la carpintería.',
     since: '15 años · Todos Santos, B.C.S.',
@@ -68,7 +68,7 @@ const steps = {
   es: ['Terreno y factibilidad', 'El arquitecto indicado', 'Presupuesto y calendario', 'La obra', 'Acabados y entrega'],
 }[lang];
 ---
-<Base lang={lang} title={c.title} description={c.desc} alt={routes.home[lang === 'en' ? 'es' : 'en']} current="home">
+<Base lang={lang} title={c.title} description={c.desc} image="/og/home.jpg" alt={routes.home[lang === 'en' ? 'es' : 'en']} current="home">
   <section class="hero">
     <div class="slides">
       {heroSlides.map((sl, i) => (

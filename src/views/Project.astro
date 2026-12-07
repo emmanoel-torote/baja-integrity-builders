@@ -14,9 +14,29 @@ const L = {
 const story = p.story[lang] ? p.story[lang]!.split(/\n\s*\n/) : [];
 const gallery = p.gallery.map((src) => ({ src }));
 const more = projects.filter((x) => x.slug !== p.slug).slice(0, 2);
-const title = `${p.name}${p.zone ? ' · ' + p.zone : ''} | Baja Integrity Builders`;
+const kind = p.remodel ? (lang === 'en' ? 'Remodel' : 'Remodelación') : (lang === 'en' ? 'Custom Home' : 'Casa a la medida');
+const place = p.zone ? p.zone.split(',').pop()!.trim() : 'Baja';
+const title = `${p.name} · ${kind} ${lang === 'en' ? 'in' : 'en'} ${place} | Baja Integrity Builders`;
+const lc = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
+const description = lang === 'en'
+  ? `${p.name}, a ${p.remodel ? 'remodel' : 'custom home'} by Baja Integrity Builders${p.zone ? ' in ' + p.zone : ''}: ${lc(p.details.en)}.`
+  : `${p.name}, ${p.remodel ? 'remodelación' : 'casa a la medida'} de Baja Integrity Builders${p.zone ? ' en ' + p.zone : ''}: ${lc(p.details.es)}.`;
+/** Alt text from the photo's file name: casa-koa-pool-pergola-palms.jpg → "Casa Koa: pool, pergola, palms". */
+const ES: Record<string, string> = { aerial: 'vista aérea', after: 'después', arcade: 'arcada', arched: 'arqueada', arches: 'arcos', bar: 'bar', bath: 'baño', bathroom: 'baño', bedroom: 'recámara', before: 'antes', bench: 'banca', brick: 'ladrillo', built: 'empotrado', cactus: 'cactus', cardon: 'cardón', carrizo: 'carrizo', checkerboard: 'ajedrezado', copper: 'cobre', corner: 'esquina', courtyard: 'patio', dining: 'comedor', door: 'puerta', doors: 'puertas', dusk: 'atardecer', entry: 'entrada', exterior: 'exterior', facade: 'fachada', fire: 'fogatero', front: 'frente', garden: 'jardín', green: 'verde', hammocks: 'hamacas', headboard: 'cabecera', hillside: 'ladera', house: 'casa', island: 'isla', jacuzzi: 'jacuzzi', kitchen: 'cocina', lamp: 'lámpara', living: 'sala', lounge: 'estancia', mountain: 'montaña', night: 'noche', nook: 'rincón', ocean: 'mar', otomi: 'otomí', outdoor: 'exterior', palapa: 'palapa', palms: 'palmas', parota: 'parota', pergola: 'pérgola', pergolas: 'pérgolas', pit: '', pool: 'alberca', porch: 'porche', primary: 'principal', rooftop: 'azotea', room: '', shadows: 'sombras', shower: 'regadera', sofa: 'sofá', staircase: 'escalera', stairs: 'escaleras', steel: 'acero', stone: 'piedra', suite: 'suite', sunken: 'hundida', sunset: 'atardecer', table: 'mesa', terrace: 'terraza', terraces: 'terrazas', tile: 'azulejo', view: 'vista', wall: 'muro', window: 'ventana', windows: 'ventanas', yellow: 'amarilla', in: '' };
+const altFor = (src: string) => {
+  const words = src.split('/').pop()!.replace(/\.jpg$/, '').replace(p.slug + '-', '').split('-');
+  const w = lang === 'en' ? words.filter((x) => x !== 'in') : words.map((x) => ES[x] ?? x).filter(Boolean);
+  return `${p.name}: ${w.join(lang === 'en' ? ' ' : ', ')}`;
+};
+const schema = [{
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: lang === 'en' ? 'Projects' : 'Proyectos', item: new URL(routes.projects[lang], 'https://bajaintegritybuilders.com').href },
+    { '@type': 'ListItem', position: 2, name: p.name, item: new URL(projectUrl(lang, p.slug), 'https://bajaintegritybuilders.com').href },
+  ],
+}];
 ---
-<Base lang={lang} title={title} description={`${p.name}: ${p.details[lang]}.`} alt={projectUrl(other, p.slug)} current="projects" image={p.cover ?? undefined}>
+<Base lang={lang} title={title} description={description} alt={projectUrl(other, p.slug)} current="projects" image={`/og/${p.slug}.jpg`} imageAlt={p.name} schema={schema}>
   <section class="wrap" style="padding-top:56px">
     <a class="link" href={routes.projects[lang]}>← {L.back}</a>
   </section>
@@ -55,7 +75,7 @@ const title = `${p.name}${p.zone ? ' · ' + p.zone : ''} | Baja Integrity Builde
   </section>}
 
   {gallery.length > 0 && <section class="wrap" style="padding-bottom:140px">
-    <div class="cols-2">{gallery.map((g, i) => <Photo src={g.src} alt={`${p.name} — ${i + 1}`} label={`${lang === 'en' ? 'Photo' : 'Foto'} ${i + 1}`} height="520px" />)}</div>
+    <div class="cols-2">{gallery.map((g, i) => <Photo src={g.src} alt={altFor(g.src)} label={`${lang === 'en' ? 'Photo' : 'Foto'} ${i + 1}`} height="520px" />)}</div>
     {p.credits && p.credits.length > 0 && <p class="credits">{lang === 'en' ? 'Photography' : 'Fotografía'}: {p.credits.map((c, i) => <>{i > 0 && ' · '}<a href={c.url} target="_blank" rel="noopener">{c.name}</a></>)}</p>}
   </section>}
 

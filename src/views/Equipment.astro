@@ -31,7 +31,7 @@ const c = {
   },
 }[lang];
 ---
-<Base lang={lang} title={c.title} description={c.desc} alt={routes.equipment[lang === 'en' ? 'es' : 'en']} current="equipment">
+<Base lang={lang} title={c.title} description={c.desc} image="/og/equipment.jpg" alt={routes.equipment[lang === 'en' ? 'es' : 'en']} current="equipment">
   <section class="dark">
     <div class="wrap" style="padding-block:110px 100px">
       <p class="eyebrow">{c.ey}</p>
