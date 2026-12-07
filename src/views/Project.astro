@@ -8,8 +8,8 @@ import { projects, type Project } from '../data/projects';
 const { lang, p } = Astro.props as { lang: Lang; p: Project };
 const other = lang === 'en' ? 'es' : 'en';
 const L = {
-  en: { zone: 'Location', arch: 'Architect', year: 'Completed', scope: 'Scope', turnkey: 'Turnkey build', back: 'All projects', more: 'More projects', story: '[Two or three short paragraphs about this home: the site, the architecture, a construction detail worth telling.]', tbd: '[TBD]' },
-  es: { zone: 'Ubicación', arch: 'Arquitecto', year: 'Terminada', scope: 'Alcance', turnkey: 'Construcción llave en mano', back: 'Todos los proyectos', more: 'Más proyectos', story: '[Dos o tres párrafos breves sobre esta casa: el terreno, la arquitectura, un detalle constructivo que valga la pena contar.]', tbd: '[Pendiente]' },
+  en: { zone: 'Location', arch: 'Architect', year: 'Completed', scope: 'Scope', turnkey: 'Turnkey build', remodel: 'Remodel', beforeT: 'Before', afterT: 'After', ba: 'Before and after', review: 'Google review', back: 'All projects', more: 'More projects', story: '[Two or three short paragraphs about this home: the site, the architecture, a construction detail worth telling.]', tbd: '[TBD]' },
+  es: { zone: 'Ubicación', arch: 'Arquitecto', year: 'Terminada', scope: 'Alcance', turnkey: 'Construcción llave en mano', remodel: 'Remodelación', beforeT: 'Antes', afterT: 'Después', ba: 'Antes y después', review: 'Reseña en Google, traducida del inglés', back: 'Todos los proyectos', more: 'Más proyectos', story: '[Dos o tres párrafos breves sobre esta casa: el terreno, la arquitectura, un detalle constructivo que valga la pena contar.]', tbd: '[Pendiente]' },
 }[lang];
 const story = p.story[lang] ? p.story[lang]!.split(/\n\s*\n/) : [];
 const gallery = p.gallery.map((src) => ({ src }));
@@ -33,14 +33,30 @@ const title = `${p.name}${p.zone ? ' · ' + p.zone : ''} | Baja Integrity Builde
         {p.zone && <div><dt>{L.zone}</dt><dd>{p.zone}</dd></div>}
         {p.architect && <div><dt>{L.arch}</dt><dd>{p.architect}</dd></div>}
         {p.year && <div><dt>{L.year}</dt><dd>{p.year}</dd></div>}
-        <div><dt>{L.scope}</dt><dd>{L.turnkey}</dd></div>
+        <div><dt>{L.scope}</dt><dd>{p.remodel ? L.remodel : L.turnkey}</dd></div>
       </dl>
       <div class="span-7">{story.map((para) => <p class="lead" style="font-size:clamp(20px,2vw,28px);margin:0 0 28px">{para}</p>)}</div>
     </div>
   </section>
 
+  {p.before && <section class="wrap ba-wrap">
+    <p class="eyebrow">{L.ba}</p>
+    <div class="cols-2 ba">
+      <figure><Photo src={p.before.before} alt={`${p.name} — ${L.beforeT}`} label={L.beforeT} height="520px" /><figcaption>{L.beforeT}</figcaption></figure>
+      <figure><Photo src={p.before.after} alt={`${p.name} — ${L.afterT}`} label={L.afterT} height="520px" /><figcaption>{L.afterT}</figcaption></figure>
+    </div>
+  </section>}
+
+  {p.testimonial && <section class="wrap quote-wrap">
+    <blockquote class="quote">
+      <p>“{p.testimonial[lang]}”</p>
+      <footer>— {p.testimonial.author[lang]}{p.testimonial.source && <span> · {L.review}</span>}</footer>
+    </blockquote>
+  </section>}
+
   {gallery.length > 0 && <section class="wrap" style="padding-bottom:140px">
     <div class="cols-2">{gallery.map((g, i) => <Photo src={g.src} alt={`${p.name} — ${i + 1}`} label={`${lang === 'en' ? 'Photo' : 'Foto'} ${i + 1}`} height="520px" />)}</div>
+    {p.credits && p.credits.length > 0 && <p class="credits">{lang === 'en' ? 'Photography' : 'Fotografía'}: {p.credits.map((c, i) => <>{i > 0 && ' · '}<a href={c.url} target="_blank" rel="noopener">{c.name}</a></>)}</p>}
   </section>}
 
   <section class="section sandbg">
@@ -52,6 +68,9 @@ const title = `${p.name}${p.zone ? ' · ' + p.zone : ''} | Baja Integrity Builde
   <CTA lang={lang} />
 </Base>
 <style>
+  .credits{margin:36px 0 0;font-size:13px;letter-spacing:.08em;color:var(--muted)}
+  .credits a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--orange)}
+  .credits a:hover{color:var(--accent)}
   .press{margin:22px 0 0;font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
   .press a{text-decoration:none;border-bottom:2px solid var(--orange);padding-bottom:4px}
   .press em{font-style:normal;color:var(--accent)}
@@ -59,4 +78,12 @@ const title = `${p.name}${p.zone ? ' · ' + p.zone : ''} | Baja Integrity Builde
   .facts div{border-top:1px solid var(--line);padding:18px 0;display:flex;justify-content:space-between;gap:16px}
   .facts dt{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:500}
   .facts dd{margin:0;font-size:17px;text-align:right}
+  .ba-wrap{padding-bottom:100px}
+  .ba figure{margin:0}
+  .ba figcaption{margin-top:14px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--accent)}
+  .eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:500;margin:0 0 24px}
+  .quote-wrap{padding-bottom:110px}
+  .quote{margin:0 auto;max-width:860px;border-left:3px solid var(--orange);padding:4px 0 4px clamp(20px,3vw,40px)}
+  .quote p{margin:0;font-size:clamp(20px,2.1vw,28px);line-height:1.45;font-weight:400}
+  .quote footer{margin-top:22px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 </style>

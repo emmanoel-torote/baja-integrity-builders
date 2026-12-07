@@ -16,6 +16,9 @@ export type Project = {
   gallery: string[];
   press?: { name: string; url: string } | null; // e.g. a magazine feature
   credits?: { name: string; url: string }[];      // photography credits
+  remodel?: boolean;                               // scope shows "Remodel" instead of "Turnkey build"
+  before?: { before: string; after: string } | null; // before/after pair
+  testimonial?: { en: string; es: string; author: { en: string; es: string }; source?: string } | null;
 };
 
 const MARK_TOROTE = [
@@ -201,5 +204,25 @@ export const projects: Project[] = [
       '/images/projects/casa-koa/casa-koa-aerial-pool-house.jpg',
     ],
     credits: MARK_TOROTE,
+  },
+  {
+    slug: 'casa-isabelle',
+    name: 'Casa Isabelle',
+    zone: null, architect: null, year: null, featured: false,
+    remodel: true,
+    details: { en: 'Full remodel: brick and palapa cottage turned whitewashed courtyard house with pool', es: 'Remodelación completa: de casita de ladrillo y palapa a casa blanca con patio y alberca' },
+    story: { en: null, es: null },
+    cover: '/images/projects/casa-isabelle/casa-isabelle-terrace-pergola.jpg',
+    gallery: [],
+    before: {
+      before: '/images/projects/casa-isabelle/casa-isabelle-before-brick-palapa.jpg',
+      after: '/images/projects/casa-isabelle/casa-isabelle-after-pool-palapa.jpg',
+    },
+    testimonial: {
+      en: 'They finished my project way ahead of schedule, with fair pricing, and were open to interesting concepts. Since I am an interior designer, I of course come up with fun, crazy ideas. They were open to listening and to figuring out how we could get things done. I highly, highly recommend!',
+      es: 'Terminaron mi proyecto mucho antes de lo previsto, con precios justos, y abiertos a conceptos interesantes. Como soy diseñadora de interiores, claro que se me ocurren ideas divertidas y locas. Siempre estuvieron dispuestos a escuchar y a encontrar la forma de hacerlas realidad. ¡Los recomiendo muchísimo!',
+      author: { en: 'Owner and interior designer', es: 'Propietaria y diseñadora de interiores' },
+      source: 'Google',
+    },
   },
 ];
