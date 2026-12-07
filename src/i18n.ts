@@ -60,4 +60,4 @@ export const ui = {
  * Google reviews via Elfsight. Paste the widget id from the Elfsight embed code
  * (the part after "elfsight-app-"). Empty = the reviews section stays hidden.
  */
-export const elfsightReviewsId = '';
+export const elfsightReviewsId = 'dcaa06dc-bf6d-4e28-85d2-fc0e78a73efa';

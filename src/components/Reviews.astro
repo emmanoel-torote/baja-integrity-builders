@@ -7,11 +7,21 @@ const c = {
 }[lang];
 ---
 {elfsightReviewsId && (
-  <section class="section wrap reviews">
-    <p class="eyebrow">{c.ey}</p>
-    <h2 class="h2" style="margin-bottom:48px">{c.h}</h2>
-    <div class={`elfsight-app-${elfsightReviewsId}`} data-elfsight-app-lazy></div>
+  <section class="reviews sandbg" aria-labelledby="reviews-title">
+    <div class="wrap">
+      <p class="eyebrow">{c.ey}</p>
+      <h2 class="h2" id="reviews-title">{c.h}</h2>
+      <div class="widget">
+        <div class={`elfsight-app-${elfsightReviewsId}`}></div>
+      </div>
+    </div>
     <script is:inline src="https://elfsightcdn.com/platform.js" async></script>
   </section>
 )}
-<style>.reviews{border-top:1px solid var(--line)}</style>
+<style>
+  .reviews{padding-block:100px}
+  .reviews .h2{margin-bottom:44px}
+  /* reserve room so the page doesn't jump while the widget loads, and keep it inside the grid */
+  .widget{min-height:280px;width:100%;max-width:100%;overflow:hidden}
+  @media (max-width:900px){.reviews{padding-block:72px}.reviews .h2{margin-bottom:28px}}
+</style>

@@ -83,7 +83,9 @@ const steps = {
     </div>
   </section>
 
-  <section class="wrap" style="padding-bottom:140px">
+  <Reviews lang={lang} />
+
+  <section class="wrap" style="padding-block:130px 140px">
     <div class="head-row">
       <h2 class="h2">{c.work}</h2>
       <a class="link" href={routes.projects[lang]}>{t.allProjects}</a>
@@ -131,8 +133,6 @@ const steps = {
       </div>
     </div>
   </section>
-
-  <Reviews lang={lang} />
 
   <CTA lang={lang} />
 </Base>

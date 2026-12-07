@@ -1,7 +1,7 @@
 ---
 /** Circular seal: the logo used as the builder's signature. */
 const { size = 120, color = 'var(--seal)' } = Astro.props;
-const id = 'ring-' + Math.random().toString(36).slice(2, 8);
+const id = 'seal-ring';
 ---
 <svg width={size} height={size} viewBox="0 0 200 200" role="img" aria-label="Baja Integrity Builders" style={`color:${color}`}>
   <defs><path id={id} d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0" /></defs>
