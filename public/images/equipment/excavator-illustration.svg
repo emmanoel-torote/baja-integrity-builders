@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 700" role="img" aria-label="Illustration of an excavator in the Baja desert">
+  <rect width="800" height="700" fill="#ECE6DC"/>
+  <!-- sun -->
+  <circle cx="610" cy="210" r="92" fill="#F0C49B"/>
+  <g fill="#ECE6DC"><rect x="500" y="232" width="220" height="7"/><rect x="500" y="252" width="220" height="9"/><rect x="500" y="275" width="220" height="11"/></g>
+  <!-- sierra -->
+  <path d="M0 360 L70 330 L120 344 L190 290 L250 322 L330 270 L400 318 L470 296 L540 330 L610 300 L690 336 L760 312 L800 326 V420 H0z" fill="#D6CCBC"/>
+  <path d="M0 400 L90 378 L170 392 L260 366 L360 390 L460 372 L560 394 L660 374 L800 392 V440 H0z" fill="#CBBFAC"/>
+  <!-- cardones -->
+  <g fill="#B9AB95">
+    <rect x="96" y="318" width="10" height="90" rx="5"/><rect x="80" y="346" width="9" height="34" rx="4.5"/><rect x="113" y="336" width="9" height="40" rx="4.5"/>
+    <rect x="712" y="330" width="9" height="76" rx="4.5"/><rect x="698" y="352" width="8" height="28" rx="4"/>
+  </g>
+  <!-- ground -->
+  <rect y="530" width="800" height="170" fill="#E3DDD3"/>
+  <rect y="528" width="800" height="4" fill="#1E2731" opacity=".85"/>
+  <g fill="#D3C8B6"><rect x="40" y="566" width="120" height="5" rx="2.5"/><rect x="560" y="590" width="170" height="5" rx="2.5"/><rect x="230" y="620" width="90" height="5" rx="2.5"/></g>
+  <!-- dirt pile -->
+  <path d="M560 530 Q620 470 700 530z" fill="#C9B79C"/>
+
+  <!-- excavator -->
+  <g>
+    <!-- tracks -->
+    <rect x="170" y="474" width="300" height="56" rx="28" fill="#1E2731"/>
+    <g fill="#34404C"><circle cx="200" cy="502" r="16"/><circle cx="440" cy="502" r="16"/><circle cx="260" cy="508" r="9"/><circle cx="320" cy="508" r="9"/><circle cx="380" cy="508" r="9"/></g>
+    <rect x="186" y="474" width="268" height="6" fill="#34404C"/>
+    <!-- turntable -->
+    <rect x="230" y="456" width="190" height="20" fill="#1E2731"/>
+    <!-- body / counterweight -->
+    <path d="M196 456 V384 Q196 368 212 368 H330 V456z" fill="#E8843A"/>
+    <rect x="196" y="420" width="134" height="10" fill="#C96E2A"/>
+    <!-- cab -->
+    <path d="M330 456 V318 Q330 304 344 304 H404 L430 340 V456z" fill="#E8843A"/>
+    <path d="M344 318 H398 L418 346 V404 H344z" fill="#1E2731"/>
+    <path d="M350 324 H372 V398 H350z" fill="#F6F3EE" opacity=".16"/>
+    <!-- boom -->
+    <path d="M412 424 L520 286 L548 300 L446 444z" fill="#E8843A"/>
+    <rect x="452" y="372" width="12" height="70" rx="6" transform="rotate(38 458 407)" fill="#1E2731"/>
+    <circle cx="534" cy="294" r="12" fill="#1E2731"/>
+    <!-- arm -->
+    <path d="M524 290 L548 284 L632 424 L610 434z" fill="#D9772F"/>
+    <circle cx="620" cy="430" r="10" fill="#1E2731"/>
+    <!-- bucket -->
+    <path d="M606 424 L652 438 L640 486 Q614 500 590 478z" fill="#1E2731"/>
+    <g stroke="#1E2731" stroke-width="7" stroke-linecap="round"><path d="M598 486 l-4 14"/><path d="M614 492 l-2 14"/><path d="M630 490 l1 14"/></g>
+  </g>
+</svg>
