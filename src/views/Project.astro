@@ -41,7 +41,6 @@ const title = `${p.name}${p.zone ? ' · ' + p.zone : ''} | Baja Integrity Builde
 
   {gallery.length > 0 && <section class="wrap" style="padding-bottom:140px">
     <div class="cols-2">{gallery.map((g, i) => <Photo src={g.src} alt={`${p.name} — ${i + 1}`} label={`${lang === 'en' ? 'Photo' : 'Foto'} ${i + 1}`} height="520px" />)}</div>
-    {p.credits && p.credits.length > 0 && <p class="credits">{lang === 'en' ? 'Photography' : 'Fotografía'}: {p.credits.map((c, i) => <>{i > 0 && ' · '}<a href={c.url} target="_blank" rel="noopener">{c.name}</a></>)}</p>}
   </section>}
 
   <section class="section sandbg">
@@ -53,9 +52,6 @@ const title = `${p.name}${p.zone ? ' · ' + p.zone : ''} | Baja Integrity Builde
   <CTA lang={lang} />
 </Base>
 <style>
-  .credits{margin:36px 0 0;font-size:13px;letter-spacing:.08em;color:var(--muted)}
-  .credits a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--orange)}
-  .credits a:hover{color:var(--accent)}
   .press{margin:22px 0 0;font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
   .press a{text-decoration:none;border-bottom:2px solid var(--orange);padding-bottom:4px}
   .press em{font-style:normal;color:var(--accent)}

@@ -8,10 +8,13 @@ const line = p.zone ? `${p.zone} · ${p.details[lang]}` : p.details[lang];
 ---
 <a class="card" href={projectUrl(lang, p.slug)}>
   <Photo src={p.cover} alt={p.name} label={`${p.name} — ${lang === 'en' ? 'cover photo' : 'foto de portada'}`} height={height} />
+  {p.press && <span class="press-tag">{lang === 'en' ? 'Featured in' : 'Publicada en'} {p.press.name}</span>}
   <h3 class:list={{ big }}>{p.name}</h3>
   <p>{line}</p>
 </a>
 <style>
+  .press-tag{display:inline-block;margin-top:18px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--accent)}
+  .press-tag + h3{margin-top:6px}
   .card{display:block;text-decoration:none;color:var(--ink)}
   .card h3{margin:22px 0 6px;font-size:22px;font-weight:500}
   .card h3.big{font-size:26px}

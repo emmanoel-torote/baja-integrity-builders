@@ -15,13 +15,7 @@ export type Project = {
   cover: string | null;
   gallery: string[];
   press?: { name: string; url: string } | null; // e.g. a magazine feature
-  credits?: { name: string; url: string }[];      // photography credits
 };
-
-const MARK_TOROTE = [
-  { name: 'Mark Baer', url: 'https://www.instagram.com/markbaerphoto/' },
-  { name: 'Torote Agency', url: 'https://www.instagram.com/toroteagency/' },
-];
 
 export const projects: Project[] = [
   {
@@ -39,7 +33,6 @@ export const projects: Project[] = [
       '/images/projects/costa-eterea/costa-eterea-rooftop-bar.jpg',
       '/images/projects/costa-eterea/costa-eterea-rooftop-lounge.jpg',
     ],
-    credits: MARK_TOROTE,
   },
   {
     slug: 'casa-la-joya',
@@ -58,7 +51,6 @@ export const projects: Project[] = [
       '/images/projects/casa-la-joya/casa-la-joya-primary-bedroom.jpg',
       '/images/projects/casa-la-joya/casa-la-joya-bathroom.jpg',
     ],
-    credits: MARK_TOROTE,
   },
   {
     slug: 'casa-burson',
@@ -143,7 +135,6 @@ export const projects: Project[] = [
       '/images/projects/casa-mila/casa-mila-bedroom-terrace-view.jpg',
       '/images/projects/casa-mila/casa-mila-arched-window-built-in-sofa.jpg',
     ],
-    credits: MARK_TOROTE,
   },
   {
     slug: 'casa-todos',
@@ -164,7 +155,6 @@ export const projects: Project[] = [
       '/images/projects/casa-todos/casa-todos-primary-suite-green-tile-bath.jpg',
       '/images/projects/casa-todos/casa-todos-bedroom-otomi-headboard.jpg',
     ],
-    credits: [{ name: 'Cris Nolasco', url: 'https://www.instagram.com/nolasco_studios/' }],
     press: { name: 'Architectural Digest', url: 'https://www.architecturaldigest.com/gallery/oasis-in-todos-santos-mexico-where-bold-colors-and-a-playful-spirit-rule-the-day' },
   },
 ];
