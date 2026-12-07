@@ -23,6 +23,7 @@ const title = `${p.name}${p.zone ? ' · ' + p.zone : ''} | Baja Integrity Builde
   <section class="wrap" style="padding-block:56px 48px">
     <h1 class="h1">{p.name}</h1>
     <p class="body" style="margin-top:18px;font-size:19px">{p.details[lang]}</p>
+    {p.press && <p class="press"><a href={p.press.url} target="_blank" rel="noopener">{lang === 'en' ? 'As featured in' : 'Publicada en'} <em>{p.press.name}</em> →</a></p>}
   </section>
   <div class="wrap"><Photo src={p.cover} alt={p.name} label={lang === 'en' ? 'Cover photo' : 'Foto de portada'} height="78vh" eager /></div>
 
@@ -40,6 +41,7 @@ const title = `${p.name}${p.zone ? ' · ' + p.zone : ''} | Baja Integrity Builde
 
   {gallery.length > 0 && <section class="wrap" style="padding-bottom:140px">
     <div class="cols-2">{gallery.map((g, i) => <Photo src={g.src} alt={`${p.name} — ${i + 1}`} label={`${lang === 'en' ? 'Photo' : 'Foto'} ${i + 1}`} height="520px" />)}</div>
+    {p.credits && p.credits.length > 0 && <p class="credits">{lang === 'en' ? 'Photography' : 'Fotografía'}: {p.credits.map((c, i) => <>{i > 0 && ' · '}<a href={c.url} target="_blank" rel="noopener">{c.name}</a></>)}</p>}
   </section>}
 
   <section class="section sandbg">
@@ -51,6 +53,12 @@ const title = `${p.name}${p.zone ? ' · ' + p.zone : ''} | Baja Integrity Builde
   <CTA lang={lang} />
 </Base>
 <style>
+  .credits{margin:36px 0 0;font-size:13px;letter-spacing:.08em;color:var(--muted)}
+  .credits a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--orange)}
+  .credits a:hover{color:var(--accent)}
+  .press{margin:22px 0 0;font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+  .press a{text-decoration:none;border-bottom:2px solid var(--orange);padding-bottom:4px}
+  .press em{font-style:normal;color:var(--accent)}
   .facts{margin:0;display:flex;flex-direction:column;gap:0}
   .facts div{border-top:1px solid var(--line);padding:18px 0;display:flex;justify-content:space-between;gap:16px}
   .facts dt{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:500}

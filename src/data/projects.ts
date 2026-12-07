@@ -14,7 +14,14 @@ export type Project = {
   story: { en: string | null; es: string | null }; // 2–3 short paragraphs, separated by blank lines
   cover: string | null;
   gallery: string[];
+  press?: { name: string; url: string } | null; // e.g. a magazine feature
+  credits?: { name: string; url: string }[];      // photography credits
 };
+
+const MARK_TOROTE = [
+  { name: 'Mark Baer', url: 'https://www.instagram.com/markbaerphoto/' },
+  { name: 'Torote Agency', url: 'https://www.instagram.com/toroteagency/' },
+];
 
 export const projects: Project[] = [
   {
@@ -32,6 +39,7 @@ export const projects: Project[] = [
       '/images/projects/costa-eterea/costa-eterea-rooftop-bar.jpg',
       '/images/projects/costa-eterea/costa-eterea-rooftop-lounge.jpg',
     ],
+    credits: MARK_TOROTE,
   },
   {
     slug: 'casa-la-joya',
@@ -50,6 +58,7 @@ export const projects: Project[] = [
       '/images/projects/casa-la-joya/casa-la-joya-primary-bedroom.jpg',
       '/images/projects/casa-la-joya/casa-la-joya-bathroom.jpg',
     ],
+    credits: MARK_TOROTE,
   },
   {
     slug: 'casa-burson',
@@ -134,5 +143,28 @@ export const projects: Project[] = [
       '/images/projects/casa-mila/casa-mila-bedroom-terrace-view.jpg',
       '/images/projects/casa-mila/casa-mila-arched-window-built-in-sofa.jpg',
     ],
+    credits: MARK_TOROTE,
+  },
+  {
+    slug: 'casa-todos',
+    name: 'Casa Todos',
+    zone: 'Todos Santos', architect: null, year: null, featured: false,
+    details: { en: 'Hand-tiled pool wall, palapa roofs, sunken living room', es: 'Muro de azulejo artesanal en la alberca, palapas, sala hundida' },
+    story: { en: null, es: null },
+    cover: '/images/projects/casa-todos/casa-todos-exterior-arches-palapa.jpg',
+    gallery: [
+      '/images/projects/casa-todos/casa-todos-pool-tile-wall.jpg',
+      '/images/projects/casa-todos/casa-todos-pool-fire-pit-lounge.jpg',
+      '/images/projects/casa-todos/casa-todos-arched-door-bedroom.jpg',
+      '/images/projects/casa-todos/casa-todos-rooftop-terrace-ocean-view.jpg',
+      '/images/projects/casa-todos/casa-todos-palapa-lounge.jpg',
+      '/images/projects/casa-todos/casa-todos-sunken-living-room.jpg',
+      '/images/projects/casa-todos/casa-todos-yellow-kitchen.jpg',
+      '/images/projects/casa-todos/casa-todos-dining-room-copper-lamp.jpg',
+      '/images/projects/casa-todos/casa-todos-primary-suite-green-tile-bath.jpg',
+      '/images/projects/casa-todos/casa-todos-bedroom-otomi-headboard.jpg',
+    ],
+    credits: [{ name: 'Cris Nolasco', url: 'https://www.instagram.com/nolasco_studios/' }],
+    press: { name: 'Architectural Digest', url: 'https://www.architecturaldigest.com/gallery/oasis-in-todos-santos-mexico-where-bold-colors-and-a-playful-spirit-rule-the-day' },
   },
 ];
