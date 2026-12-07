@@ -5,17 +5,17 @@ import ProjectCard from '../components/ProjectCard.astro';
 import Seal from '../components/Seal.astro';
 import CTA from '../components/CTA.astro';
 import Reviews from '../components/Reviews.astro';
-import { routes, ui, type Lang } from '../i18n';
+import { routes, ui, projectUrl, type Lang } from '../i18n';
 import { projects } from '../data/projects';
 const { lang } = Astro.props as { lang: Lang };
 const t = ui[lang];
 const featuredOrder = ['costa-eterea', 'casa-todos', 'casa-mila', 'casa-la-joya'];
 const featured = featuredOrder.map((slug) => projects.find((p) => p.slug === slug)).filter((p) => p !== undefined);
 const heroSlides = [
-  { name: 'Costa Etérea', src: '/images/projects/costa-eterea/costa-eterea-stone-facade-pool.jpg', alt: { en: 'Costa Etérea: stone wall, concrete volumes and pool', es: 'Costa Etérea: muro de piedra, volúmenes de concreto y alberca' } },
-  { name: 'Casa Todos', src: '/images/projects/casa-todos/casa-todos-exterior-arches-palapa.jpg', alt: { en: 'Casa Todos: arched façade, palapa roof and spiral stair', es: 'Casa Todos: fachada de arcos, palapa y escalera de caracol' } },
-  { name: 'Casa La Joya', src: '/images/projects/casa-la-joya/casa-la-joya-exterior-pool.jpg', alt: { en: 'Casa La Joya: pool and carrizo pergolas', es: 'Casa La Joya: alberca y pérgolas de carrizo' } },
-  { name: 'Casa Mila', src: '/images/projects/casa-mila/casa-mila-exterior-pool-garden.jpg', alt: { en: 'Casa Mila in La Poza, Todos Santos, among desert gardens', es: 'Casa Mila en La Poza, Todos Santos, entre jardines desérticos' } },
+  { slug: 'costa-eterea', name: 'Costa Etérea', src: '/images/projects/costa-eterea/costa-eterea-stone-facade-pool.jpg', alt: { en: 'Costa Etérea: stone wall, concrete volumes and pool', es: 'Costa Etérea: muro de piedra, volúmenes de concreto y alberca' } },
+  { slug: 'casa-todos', name: 'Casa Todos', src: '/images/projects/casa-todos/casa-todos-exterior-arches-palapa.jpg', alt: { en: 'Casa Todos: arched façade, palapa roof and spiral stair', es: 'Casa Todos: fachada de arcos, palapa y escalera de caracol' } },
+  { slug: 'casa-la-joya', name: 'Casa La Joya', src: '/images/projects/casa-la-joya/casa-la-joya-exterior-pool.jpg', alt: { en: 'Casa La Joya: pool and carrizo pergolas', es: 'Casa La Joya: alberca y pérgolas de carrizo' } },
+  { slug: 'casa-mila', name: 'Casa Mila', src: '/images/projects/casa-mila/casa-mila-exterior-pool-garden.jpg', alt: { en: 'Casa Mila in La Poza, Todos Santos, among desert gardens', es: 'Casa Mila en La Poza, Todos Santos, entre jardines desérticos' } },
 ];
 const c = {
   en: {
@@ -69,21 +69,83 @@ const steps = {
 }[lang];
 ---
 <Base lang={lang} title={c.title} description={c.desc} image="/og/home.jpg" alt={routes.home[lang === 'en' ? 'es' : 'en']} current="home">
-  <section class="hero">
+  <section class="hero" id="hero" aria-roledescription="carousel" aria-label={lang === 'en' ? 'Featured homes' : 'Casas destacadas'}>
     <div class="slides">
       {heroSlides.map((sl, i) => (
-        <figure class="slide" style={`animation-delay:${i === 0 ? -1 : i * 6 - 1}s`}>
+        <figure class:list={['slide', { on: i === 0 }]} aria-hidden={i === 0 ? undefined : 'true'}>
           <img src={sl.src} alt={sl.alt[lang]} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} />
-          <figcaption>{sl.name}</figcaption>
         </figure>
       ))}
     </div>
-    <div class="hero-copy wrap">
-      <p class="eyebrow" style="color:#fff">{t.zones}</p>
-      <h1 class="h1">{c.h1}</h1>
-      <p class="sub">{c.sub}</p>
+    <div class="hero-bottom wrap">
+      <div class="hero-copy">
+        <p class="eyebrow" style="color:#fff">{t.zones}</p>
+        <h1 class="h1">{c.h1}</h1>
+        <p class="sub">{c.sub}</p>
+      </div>
+      <div class="hero-nav">
+        <div class="names">
+          {heroSlides.map((sl, i) => (
+            <a class:list={['name', { on: i === 0 }]} href={projectUrl(lang, sl.slug)} tabindex={i === 0 ? undefined : '-1'}>
+              <span class="n">{sl.name}</span>
+              <span class="go">{lang === 'en' ? 'View project' : 'Ver proyecto'} <span aria-hidden="true">→</span></span>
+            </a>
+          ))}
+        </div>
+        <div class="ctrl">
+          <span class="count"><b>01</b> / 0{heroSlides.length}</span>
+          <div class="bars">
+            {heroSlides.map((sl, i) => (
+              <button class:list={['bar', { on: i === 0 }]} type="button" aria-label={sl.name}><i></i></button>
+            ))}
+          </div>
+          <button class="arrow prev" type="button" aria-label={lang === 'en' ? 'Previous home' : 'Casa anterior'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button class="arrow next" type="button" aria-label={lang === 'en' ? 'Next home' : 'Siguiente casa'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
     </div>
   </section>
+  <script>
+    const hero = document.getElementById('hero');
+    if (hero) {
+      const slides = [...hero.querySelectorAll<HTMLElement>('.slide')];
+      const names = [...hero.querySelectorAll<HTMLElement>('.name')];
+      const bars = [...hero.querySelectorAll<HTMLElement>('.bar')];
+      const count = hero.querySelector('.count b')!;
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let cur = 0, busy = false;
+      // Preload the rest once the first photo is in.
+      addEventListener('load', () => slides.forEach((s) => { const im = s.querySelector('img')!; im.loading = 'eager'; }));
+      const go = (n: number, dir = 1) => {
+        n = (n + slides.length) % slides.length;
+        if (n === cur || busy) return;
+        busy = !reduce; setTimeout(() => (busy = false), 900);
+        slides.forEach((s) => s.classList.remove('prev', 'back'));
+        slides[cur].classList.add('prev'); slides[cur].classList.remove('on'); slides[cur].setAttribute('aria-hidden', 'true');
+        const s = slides[n]; s.classList.toggle('back', dir < 0); void s.offsetWidth; s.classList.add('on'); s.removeAttribute('aria-hidden');
+        names[cur].classList.remove('on'); names[cur].tabIndex = -1; names[n].classList.add('on'); names[n].removeAttribute('tabindex');
+        bars.forEach((b, i) => { b.classList.remove('on', 'done'); if (i < n) b.classList.add('done'); });
+        void bars[n].offsetWidth; bars[n].classList.add('on');
+        count.textContent = String(n + 1).padStart(2, '0');
+        cur = n;
+      };
+      // The active bar's fill animation is the timer: hover pauses both.
+      bars.forEach((b, i) => {
+        b.addEventListener('click', () => go(i, i > cur ? 1 : -1));
+        b.querySelector('i')!.addEventListener('animationend', () => { if (i === cur && !reduce) go(cur + 1); });
+      });
+      hero.querySelector('.next')!.addEventListener('click', () => go(cur + 1, 1));
+      hero.querySelector('.prev')!.addEventListener('click', () => go(cur - 1, -1));
+      hero.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') go(cur + 1, 1); if (e.key === 'ArrowLeft') go(cur - 1, -1); });
+      let x0 = 0, y0 = 0;
+      hero.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+      hero.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) go(cur + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+      }, { passive: true });
+      if (reduce) hero.classList.add('still');
+    }
+  </script>
 
   <section class="section wrap">
     <div class="grid-12" style="align-items:end">
@@ -153,22 +215,58 @@ const steps = {
 
 <style>
   .hero{position:relative;color:#fff;height:78vh;min-height:560px;overflow:hidden;background:#1E2731}
-  .slides{position:absolute;inset:0}
-  .slide{position:absolute;inset:0;margin:0;opacity:0;animation:heroFade 24s linear infinite}
+  .slides{position:absolute;inset:0;z-index:0}
+  .slide{position:absolute;inset:0;margin:0;visibility:hidden;overflow:hidden;z-index:0}
   .slide img{width:100%;height:100%;object-fit:cover;display:block}
-  .slide figcaption{position:absolute;right:48px;bottom:64px;z-index:2;font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:rgba(255,255,255,.9)}
-  @keyframes heroFade{0%{opacity:0}4%{opacity:1}25%{opacity:1}29%{opacity:0}100%{opacity:0}}
-  @media (prefers-reduced-motion:reduce){.slide{animation:none}.slide:first-child{opacity:1}}
-  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,24,28,.25) 0%,rgba(20,24,28,0) 30%,rgba(20,24,28,0) 45%,rgba(20,24,28,.62) 100%);pointer-events:none}
-  .hero-copy{position:absolute;left:0;right:0;bottom:64px;z-index:1}
+  .slide.prev{visibility:visible;z-index:1}
+  .slide.prev img{transform:scale(1.04);transition:transform 1.4s cubic-bezier(.77,0,.18,1),filter 1.4s;filter:brightness(.7)}
+  .slide.on{visibility:visible;z-index:2;animation:wipeIn 1.4s cubic-bezier(.77,0,.18,1) both}
+  .slide.on.back{animation-name:wipeBack}
+  .slide.on img{animation:drift 9s cubic-bezier(.22,.61,.36,1) both}
+  .slide.on:first-child:not(.prev){animation-duration:0s}
+  @keyframes wipeIn{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+  @keyframes wipeBack{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+  @keyframes drift{from{transform:scale(1.12)}to{transform:scale(1.02)}}
+  .hero-bottom{position:absolute;left:0;right:0;bottom:64px;z-index:3;display:flex;align-items:flex-end;justify-content:space-between;gap:48px}
+  .hero-nav{flex:0 0 300px;display:flex;flex-direction:column;gap:18px}
+  .names{position:relative;height:52px}
+  .name{position:absolute;inset:0;display:flex;flex-direction:column;gap:6px;color:#fff;text-decoration:none;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .7s cubic-bezier(.22,.61,.36,1);pointer-events:none}
+  .name.on{opacity:1;transform:none;transition-delay:.35s;pointer-events:auto}
+  .name .n{font-size:22px;font-weight:500;letter-spacing:.01em}
+  .name .go{font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:rgba(255,255,255,.85)}
+  .name .go span{display:inline-block;transition:transform .3s;color:var(--orange)}
+  .name:hover .go span{transform:translateX(5px)}
+  .name:hover .n{color:#F6D9C0}
+  .ctrl{display:flex;align-items:center;gap:14px}
+  .count{font-size:12px;letter-spacing:.14em;color:rgba(255,255,255,.75);min-width:52px}
+  .count b{color:#fff;font-weight:600}
+  .bars{flex:1;display:flex;gap:6px}
+  .bar{flex:1;height:18px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center}
+  .bar i{display:block;width:100%;height:2px;background:rgba(255,255,255,.3);position:relative;overflow:hidden}
+  .bar i::after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left}
+  .bar.done i::after{transform:scaleX(1)}
+  .bar.on i::after{animation:fill 7s linear forwards}
+  .hero:hover .bar.on i::after{animation-play-state:paused}
+  .still .bar.on i::after{animation:none;transform:scaleX(1)}
+  @keyframes fill{to{transform:scaleX(1)}}
+  .arrow{width:40px;height:40px;border:1px solid rgba(255,255,255,.45);background:rgba(20,27,35,.15);border-radius:50%;display:grid;place-items:center;cursor:pointer;transition:background .25s,border-color .25s;padding:0}
+  .arrow svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:1.6}
+  .arrow:hover{background:#fff;border-color:#fff}
+  .arrow:hover svg{stroke:var(--ink)}
+  .arrow:focus-visible,.bar:focus-visible,.name:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+  @media (prefers-reduced-motion:reduce){.slide.on,.slide.on img,.slide.prev img{animation:none;transition:none;transform:none}}
+  .hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(20,24,28,.25) 0%,rgba(20,24,28,0) 28%,rgba(20,24,28,0) 40%,rgba(20,24,28,.72) 100%),linear-gradient(90deg,rgba(20,24,28,.28) 0%,rgba(20,24,28,0) 55%);pointer-events:none}
   .hero .sub{margin:22px 0 0;font-size:20px;line-height:1.5;max-width:540px}
   .split{display:flex;flex-wrap:wrap}
   .split > :global(*){flex:1 1 480px;min-width:0}
   .split-copy{padding:100px 72px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:26px}
   @media (max-width:900px){
     .hero{height:76vh;min-height:520px}
-    .slide figcaption{right:20px;bottom:auto;top:20px}
-    .hero-copy{bottom:36px}
+    .hero-bottom{bottom:28px;flex-direction:column;align-items:stretch;gap:26px}
+    .hero-nav{flex:none}
+    .names{height:46px}
+    .name .n{font-size:19px}
+    .arrow{width:36px;height:36px}
     .split-copy{padding:64px 20px}
   }
 </style>
